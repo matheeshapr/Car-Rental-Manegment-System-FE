@@ -1,0 +1,51 @@
+<div class="container-fluid vh-100 p-0 overflow-hidden">
+  <div class="row g-0 h-100 animate-all">
+    
+    <div class="col-md-6 d-none d-md-block position-relative login-img-section">
+      <div class="overlay d-flex align-items-center justify-content-center">
+        <div class="text-center text-white p-5">
+          <h1 class="display-3 fw-bold mb-3">Drive Your Dreams</h1>
+          <p class="lead opacity-75">Experience the road like never before. Premium cars, affordable prices.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6 d-flex align-items-center justify-content-center bg-white">
+      <div class="login-box w-75" style="max-width: 400px;">
+        <div class="text-center mb-5">
+          <h2 class="fw-bold text-dark">Account Login</h2>
+          <p class="text-muted">Enter your details to access your dashboard</p>
+        </div>
+
+        <form (submit)="onLogin()">
+          <div class="mb-4">
+            <label class="form-label fw-bold small">Email Address</label>
+            <div class="input-group shadow-sm">
+              <span class="input-group-text bg-white border-end-0"><i class="bi bi-envelope text-success"></i></span>
+              <input type="email" class="form-control border-start-0 py-2" [(ngModel)]="email" name="email" placeholder="name@company.com" required>
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <label class="form-label fw-bold small">Password</label>
+            <div class="input-group shadow-sm">
+              <span class="input-group-text bg-white border-end-0"><i class="bi bi-lock text-success"></i></span>
+              <input type="password" class="form-control border-start-0 py-2" [(ngModel)]="password" name="password" placeholder="••••••••" required>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-success w-100 py-2 fw-bold shadow-sm custom-btn">
+            Login
+          </button>
+        </form>
+
+        <p class="text-danger text-center mt-3 small" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+        <div class="mt-5 text-center">
+          <p class="small text-muted">Don't have an account? <a href="#" class="text-success fw-bold text-decoration-none">Sign up here</a></p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
