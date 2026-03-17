@@ -1,0 +1,58 @@
+#sidebar-wrapper {
+    min-height: 100vh;
+    width: 280px;
+    box-shadow: 4px 0 10px rgba(0,0,0,0.1);
+}
+
+.sidebar .active-link {
+    background-color: #10b981 !important;
+    color: white !important;
+    border-radius: 10px;
+    margin: 0 10px;
+}
+
+.extra-small { font-size: 0.75rem; }
+
+.stat-card {
+    border-radius: 20px;
+    transition: all 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05) !important;
+}
+
+.icon-box {
+    width: 55px;
+    height: 55px;
+    border-radius: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.6rem;
+}
+
+/* Custom Palette */
+.bg-light-green { background-color: #ecfdf5; }
+.bg-light-blue { background-color: #eff6ff; }
+.bg-light-orange { background-color: #fffbeb; }
+
+.bg-success-light { background-color: #d1fae5; }
+.bg-warning-light { background-color: #fef3c7; }
+
+.btn-success { background-color: #10b981; border: none; }
+.btn-success:hover { background-color: #059669; }
+
+.table thead th {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border: none;
+    padding: 15px;
+}
+
+.table tbody td {
+    padding: 18px 15px;
+    border-color: #f3f4f6;
+}
