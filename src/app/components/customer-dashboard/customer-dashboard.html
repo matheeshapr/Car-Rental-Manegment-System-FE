@@ -1,0 +1,86 @@
+<div class="customer-container bg-light min-vh-100">
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark px-4 shadow-sm fixed-top">
+    <div class="container-fluid">
+      <a class="navbar-brand text-success fw-bold fs-4" href="#">
+        <i class="bi bi-car-front-fill me-2"></i>RentalPro
+      </a>
+      <div class="ms-auto d-flex align-items-center">
+        <span class="text-white me-3 d-none d-sm-inline small opacity-75">Welcome, Customer!</span>
+        <button class="btn btn-danger btn-sm rounded-pill px-4 shadow-sm fw-bold border-0">Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="hero-section text-center py-5 mt-5 bg-white border-bottom shadow-sm">
+    <div class="container py-5 animate-fade-in">
+      <h1 class="fw-bold display-4 text-dark mt-2">Find Your Perfect Ride</h1>
+      <p class="lead text-muted mx-auto" style="max-width: 650px;">
+        Explore our premium fleet and book your dream car in seconds. Quality cars for your safety and comfort.
+      </p>
+    </div>
+  </div>
+
+  <div class="container py-5">
+    
+    <div class="row g-4">
+      
+      @for (car of cars; track car.id) {
+        <div class="col-lg-4 col-md-6">
+          <div class="card h-100 border-0 shadow-sm car-card rounded-4 overflow-hidden position-relative">
+            
+            <div class="img-wrapper position-relative">
+              <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?q=80&w=800" 
+                   class="card-img-top" 
+                   alt="Car Image" 
+                   style="height: 220px; object-fit: cover;">
+              
+              <span class="badge position-absolute top-0 end-0 m-3 px-3 py-2 rounded-pill shadow-sm"
+                    [ngClass]="car.status === 'AVAILABLE' ? 'bg-success' : 'bg-warning text-dark'">
+                <i class="bi bi-check-circle-fill me-1"></i> {{ car.status }}
+              </span>
+            </div>
+
+            <div class="card-body p-4">
+              <div class="d-flex justify-content-between align-items-start mb-3">
+                <div>
+                  <h5 class="fw-bold m-0 text-dark">{{car.brand}}</h5>
+                  <small class="text-muted text-uppercase fw-bold">{{car.model}}</small>
+                </div>
+                <div class="text-end">
+                  <span class="text-success fw-bold fs-5 d-block">Rs. {{car.dailyRate}}</span>
+                  <small class="text-muted extra-small">/ per day</small>
+                </div>
+              </div>
+
+              <p class="text-muted small mb-4">
+                Top-tier comfort and performance for your next journey. Experience luxury on every road.
+              </p>
+              
+              <div class="d-flex gap-2 mb-4">
+                <span class="badge bg-light text-dark border-0 shadow-sm px-3 py-2">
+                  <i class="bi bi-gear-fill me-1 text-success"></i> Auto
+                </span>
+                <span class="badge bg-light text-dark border-0 shadow-sm px-3 py-2">
+                  <i class="bi bi-fuel-pump-fill me-1 text-success"></i> Petrol
+                </span>
+              </div>
+
+              <button class="btn btn-success w-100 py-2 fw-bold shadow-sm book-btn rounded-3">
+                Book This Car
+              </button>
+            </div>
+          </div>
+        </div>
+      } @empty {
+        <div class="text-center py-5 mt-5 w-100">
+          <div class="display-1 text-muted opacity-25 mb-3">
+            <i class="bi bi-car-front"></i>
+          </div>
+          <h3 class="fw-bold text-secondary">No Cars Available</h3>
+          <p class="text-muted">We couldn't find any cars right now. Please check back later.</p>
+        </div>
+      }
+
+    </div>
+  </div>
+</div>
