@@ -1,18 +1,22 @@
 import { Routes } from '@angular/router';
-import { LoginComponent } from './components/login/login'; // path එක ඔයාගේ file එකේ නම අනුව බලන්න
+import { LoginComponent } from './components/login/login';
 
 export const routes: Routes = [
     {
-        path: '', // මුලින්ම පද්ධතියට එද්දී පෙන්වන්න ඕන පේජ් එක
+        path: '',
         redirectTo: 'login',
         pathMatch: 'full'
     },
     {
-        path: 'login', // localhost:4200/login කියන link එක
+        path: 'login',
         component: LoginComponent
     },
     {
-        path: 'admin-dashboard', // අපි පස්සේ හදන Dashboard එක සඳහා
+        path: 'admin-dashboard',
         loadComponent: () => import('./components/admin-dashboard/admin-dashboard').then(m => m.AdminDashboardComponent)
-    }
+    },
+    { 
+        path: 'customer-dashboard',
+        loadComponent: () => import('./components/customer-dashboard/customer-dashboard').then(m => m.CustomerDashboardComponent)
+     }
 ];
