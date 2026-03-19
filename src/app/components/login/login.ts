@@ -18,23 +18,27 @@ export class LoginComponent {
 
   constructor(private authService: AuthService, private router: Router) {}
 
-  onLogin() {
+ onLogin() {
     const credentials = { email: this.email, password: this.password };
     
     this.authService.login(credentials).subscribe({
-      next: (response: any) => {
-        if (response === 'ADMIN') {
+      next: (role: string) => {
+        console.log("User Role:", role);
+
+        if (role === 'ADMIN') {
           this.router.navigate(['/admin-dashboard']);
-        } else if (response === 'CUSTOMER') {
-          this.router.navigate(['/customer-home']);
-        } else {
-          this.errorMessage = "Invalid credentials!";
+        } 
+        else if (role === 'CUSTOMER') {
+          this.router.navigate(['/customer-dashboard']);
+        } 
+        else {
+          this.errorMessage = "Unauthorized access!";
         }
       },
       error: (err) => {
-        this.errorMessage = "Backend connection error!";
+        this.errorMessage = "Invalid email or password!";
         console.error(err);
       }
     });
-  }
+}
 }
