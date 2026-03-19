@@ -10,12 +10,12 @@ import { CarService } from '../../services/car';
   styleUrls: ['./admin-dashboard.css']
 })
 export class AdminDashboardComponent implements OnInit {
-  cars: any[] = []; // වාහන ලිස්ට් එක තියාගන්න Array එක
+  cars: any[] = [];
 
   constructor(private carService: CarService) {}
 
   ngOnInit(): void {
-    this.loadCars(); // පේජ් එක load වෙද්දීම වාහන ටික ගේනවා
+    this.loadCars();
   }
 
   loadCars() {
