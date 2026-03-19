@@ -1,0 +1,40 @@
+.car-card {
+  border-radius: 20px;
+  transition: all 0.3s ease;
+  overflow: hidden;
+  background-color: #ffffff;
+}
+
+.car-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1) !important;
+}
+
+.card-img-top {
+  height: 220px;
+  object-fit: cover;
+}
+
+.book-btn {
+  background-color: #10b981; /* Emerald Green */
+  border: none;
+  transition: all 0.3s ease;
+}
+
+.book-btn:hover {
+  background-color: #059669;
+  transform: scale(1.02);
+}
+
+.animate-fade-in {
+  animation: fadeIn 1s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hero-section {
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+}
