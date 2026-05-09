@@ -10,7 +10,6 @@ export class CarService {
 
   constructor(private http: HttpClient) { }
 
-  // Database එකේ තියෙන ඔක්කොම වාහන ටික ගන්නවා
   getAllCars(): Observable<any[]> {
     return this.http.get<any[]>(`${this.baseUrl}/get-all`);
   }
