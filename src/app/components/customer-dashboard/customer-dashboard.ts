@@ -2,6 +2,7 @@ import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { CarService } from '../../services/car';
+import { HttpClient } from '@angular/common/http'
 
 @Component({
   selector: 'app-customer-dashboard',
@@ -21,7 +22,7 @@ export class CustomerDashboardComponent implements OnInit {
   totalDays: number = 0;
   totalPrice: number = 0;
 
-  constructor(private carService: CarService, private cdr: ChangeDetectorRef) { }
+  constructor(private http: HttpClient, private carService: CarService, private cdr: ChangeDetectorRef) { }
 
   ngOnInit(): void {
     this.loadCars();
@@ -82,9 +83,15 @@ export class CustomerDashboardComponent implements OnInit {
       carId: this.selectedCar.id,
       pickupDate: this.pickupDate,
       returnDate: this.returnDate,
-      totalAmount: this.totalPrice
+      totalAmount: this.totalPrice,
+      //customerEmail: 'matheesha@example.com'
     };
-    console.log("Booking Confirmed:", bookingPayload);
-    alert("Booking success! Our team will contact you.");
+   this.http.post('http://localhost:8080/bookings/add', bookingPayload).subscribe({
+    next: (res) => {
+      alert("Booking Successful! The car is now reserved.");
+      this.loadCars();
+    },
+    error: (err) => alert("Booking Failed!")
+  });
   }
 }
