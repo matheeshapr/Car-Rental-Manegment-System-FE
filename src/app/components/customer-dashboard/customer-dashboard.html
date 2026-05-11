@@ -20,20 +20,43 @@
     </div>
   </div>
 
-  <div class="container py-5">
-    
+  <div class="container mt-n4">
+    <div class="card border-0 shadow rounded-4 p-4 filter-card bg-white">
+      <div class="row g-3 align-items-center">
+        <div class="col-md-6">
+          <div class="input-group">
+            <span class="input-group-text bg-light border-0 rounded-start-pill ps-4">
+              <i class="bi bi-search text-success"></i>
+            </span>
+            <input type="text" class="form-control border-0 bg-light rounded-end-pill py-2 ps-2" 
+                   placeholder="Search by brand or model..." (input)="onSearch($event)">
+          </div>
+        </div>
+        <div class="col-md-3">
+          <select class="form-select rounded-pill py-2 border-0 bg-light px-4 fw-bold text-secondary" (change)="onPriceFilter($event)">
+            <option value="all">Any Price</option>
+            <option value="low">Below Rs. 5,000</option>
+            <option value="mid">Rs. 5,000 - 10,000</option>
+            <option value="high">Above Rs. 10,000</option>
+          </select>
+        </div>
+        <div class="col-md-3">
+          <button class="btn btn-outline-success rounded-pill w-100 py-2 fw-bold" (click)="resetFilters()">
+            <i class="bi bi-arrow-clockwise me-2"></i>Reset
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container py-5 mt-3">
     <div class="row g-4">
-      
-      @for (car of cars; track car.id) {
+      @for (car of filteredCars; track car.id) {
         <div class="col-lg-4 col-md-6">
           <div class="card h-100 border-0 shadow-sm car-card rounded-4 overflow-hidden position-relative">
-            
             <div class="img-wrapper position-relative">
               <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?q=80&w=800" 
-                   class="card-img-top" 
-                   alt="Car Image" 
-                   style="height: 220px; object-fit: cover;">
-              
+                   class="card-img-top" alt="Car Image">
               <span class="badge position-absolute top-0 end-0 m-3 px-3 py-2 rounded-pill shadow-sm"
                     [ngClass]="car.status === 'AVAILABLE' ? 'bg-success' : 'bg-warning text-dark'">
                 <i class="bi bi-check-circle-fill me-1"></i> {{ car.status }}
@@ -74,13 +97,12 @@
       } @empty {
         <div class="text-center py-5 mt-5 w-100">
           <div class="display-1 text-muted opacity-25 mb-3">
-            <i class="bi bi-car-front"></i>
+            <i class="bi bi-search"></i>
           </div>
-          <h3 class="fw-bold text-secondary">No Cars Available</h3>
-          <p class="text-muted">We couldn't find any cars right now. Please check back later.</p>
+          <h3 class="fw-bold text-secondary">No Results Found</h3>
+          <p class="text-muted">Try adjusting your filters or search term.</p>
         </div>
       }
-
     </div>
   </div>
 </div>
