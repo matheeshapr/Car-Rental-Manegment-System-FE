@@ -45,3 +45,24 @@
     box-shadow: none;
     border-color: #10b981;
 }
+
+.filter-card {
+    margin-top: -55px;
+    z-index: 100;
+    position: relative;
+}
+
+.mt-n4 { margin-top: -3.5rem !important; }
+
+.modal-content {
+    background: #ffffff;
+}
+
+.input-group-text {
+    border-radius: 50px 0 0 50px;
+}
+
+/* Ensure Emerald Green theme remains */
+.text-success { color: #10b981 !important; }
+.btn-success { background-color: #10b981 !important; border: none; }
+.btn-success:hover { background-color: #059669 !important; }
