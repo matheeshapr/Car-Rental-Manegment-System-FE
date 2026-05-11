@@ -1,7 +1,13 @@
+.filter-card {
+    margin-top: -55px;
+    z-index: 100;
+    position: relative;
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
 .car-card {
   border-radius: 20px;
   transition: all 0.3s ease;
-  overflow: hidden;
   background-color: #ffffff;
 }
 
@@ -16,7 +22,7 @@
 }
 
 .book-btn {
-  background-color: #10b981; /* Emerald Green */
+  background-color: #10b981;
   border: none;
   transition: all 0.3s ease;
 }
@@ -26,15 +32,16 @@
   transform: scale(1.02);
 }
 
-.animate-fade-in {
-  animation: fadeIn 1s ease-out;
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
 .hero-section {
   background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+}
+
+.extra-small { font-size: 0.7rem; }
+
+.mt-n4 { margin-top: -3.5rem !important; }
+
+/* Remove Blue Rules */
+.form-control:focus, .form-select:focus {
+    box-shadow: none;
+    border-color: #10b981;
 }
