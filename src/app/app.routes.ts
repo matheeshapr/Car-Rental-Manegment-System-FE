@@ -12,7 +12,10 @@ export const routes: Routes = [
         path: 'login',
         component: LoginComponent
     },
-    { path: 'register', component: RegisterComponent },
+    { 
+        path: 'register', 
+        component: RegisterComponent 
+    },
     {
         path: 'admin-dashboard',
         loadComponent: () => import('./components/admin-dashboard/admin-dashboard').then(m => m.AdminDashboardComponent)
@@ -20,6 +23,9 @@ export const routes: Routes = [
     {
         path: 'customer-dashboard',
         loadComponent: () => import('./components/customer-dashboard/customer-dashboard').then(m => m.CustomerDashboardComponent)
+    },
+    {
+        path: 'my-booking',
+        loadComponent: () => import('./components/my-booking/my-booking').then(m => m.MyBookingsComponent)
     }
-
 ];
