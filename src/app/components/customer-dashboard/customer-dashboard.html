@@ -28,7 +28,7 @@
             <span class="input-group-text bg-light border-0 rounded-start-pill ps-4">
               <i class="bi bi-search text-success"></i>
             </span>
-            <input type="text" class="form-control border-0 bg-light rounded-end-pill py-2 ps-2" 
+            <input type="text" class="form-control border-0 bg-light rounded-pill-end py-2 ps-2" 
                    placeholder="Search by brand or model..." (input)="onSearch($event)">
           </div>
         </div>
@@ -75,15 +75,6 @@
                 </div>
               </div>
 
-              <div class="d-flex gap-2 mb-4">
-                <span class="badge bg-light text-dark border-0 shadow-sm px-3 py-2">
-                  <i class="bi bi-gear-fill me-1 text-success"></i> Auto
-                </span>
-                <span class="badge bg-light text-dark border-0 shadow-sm px-3 py-2">
-                  <i class="bi bi-fuel-pump-fill me-1 text-success"></i> Petrol
-                </span>
-              </div>
-
               <button class="btn btn-success w-100 py-2 fw-bold shadow-sm book-btn rounded-3"
                       data-bs-toggle="modal" data-bs-target="#bookingModal" (click)="openBookingModal(car)">
                 Book This Car
@@ -91,59 +82,69 @@
             </div>
           </div>
         </div>
-      } @empty {
-        <div class="text-center py-5 mt-5 w-100">
-          <i class="bi bi-search display-1 text-muted opacity-25"></i>
-          <h3 class="fw-bold text-secondary mt-3">No Results Found</h3>
-        </div>
       }
     </div>
   </div>
 
   <div class="modal fade" id="bookingModal" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-      <div class="modal-content border-0 rounded-4 shadow">
-        <div class="modal-header border-0 pb-0">
-          <h5 class="fw-bold text-dark mt-2">Reserve Your Ride</h5>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-        </div>
-        <div class="modal-body p-4">
-          <div class="d-flex align-items-center mb-4 p-3 bg-light rounded-3">
-            <i class="bi bi-car-front-fill text-success fs-2 me-3"></i>
-            <div>
-              <h6 class="fw-bold mb-0">{{selectedCar?.brand}} {{selectedCar?.model}}</h6>
-              <small class="text-muted">Rate: Rs. {{selectedCar?.dailyRate}} / day</small>
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content border-0 rounded-4 shadow-lg overflow-hidden">
+        <div class="modal-body p-0">
+          <div class="row g-0">
+            
+            <div class="col-md-5 bg-dark p-4 d-flex flex-column justify-content-center align-items-center text-center text-white">
+              <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?q=80&w=800" 
+                   class="img-fluid rounded-3 mb-4 shadow-lg" style="max-height: 200px; object-fit: cover;">
+              <h3 class="fw-bold mb-1">{{selectedCar?.brand}}</h3>
+              <p class="text-success fw-bold text-uppercase small mb-4">{{selectedCar?.model}}</p>
+              
+              <div class="w-100 px-3 small opacity-75">
+                <div class="d-flex justify-content-between mb-2 border-bottom border-secondary pb-1">
+                  <span><i class="bi bi-gear-fill me-2"></i> Transmission</span>
+                  <span class="fw-bold">Automatic</span>
+                </div>
+                <div class="d-flex justify-content-between mb-2 border-bottom border-secondary pb-1">
+                  <span><i class="bi bi-fuel-pump-fill me-2"></i> Fuel Type</span>
+                  <span class="fw-bold">Petrol</span>
+                </div>
+              </div>
             </div>
-          </div>
 
-          <div class="row g-3">
-            <div class="col-md-6">
-              <label class="form-label small fw-bold text-secondary">Pick-up Date</label>
-              <input type="date" class="form-control rounded-3 border-0 bg-light" 
-                     [(ngModel)]="pickupDate" (change)="calculateTotal()">
-            </div>
-            <div class="col-md-6">
-              <label class="form-label small fw-bold text-secondary">Return Date</label>
-              <input type="date" class="form-control rounded-3 border-0 bg-light" 
-                     [(ngModel)]="returnDate" (change)="calculateTotal()">
-            </div>
-          </div>
+            <div class="col-md-7 p-5 bg-white position-relative">
+              <button type="button" class="btn-close position-absolute top-0 end-0 m-4" data-bs-dismiss="modal"></button>
+              <h4 class="fw-bold text-dark mb-4">Reserve Vehicle</h4>
 
-          <div class="mt-4 p-3 border-top border-bottom border-light">
-            <div class="d-flex justify-content-between mb-2">
-              <span class="text-muted small">Total Days</span>
-              <span class="fw-bold">{{totalDays}} Days</span>
-            </div>
-            <div class="d-flex justify-content-between">
-              <span class="text-muted small">Estimated Total</span>
-              <span class="text-success fw-bold fs-5">Rs. {{totalPrice}}</span>
-            </div>
-          </div>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label small fw-bold text-secondary">Pick-up Date</label>
+                  <input type="date" class="form-control rounded-3 border-0 bg-light py-2" 
+                         [(ngModel)]="pickupDate" (change)="calculateTotal()">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label small fw-bold text-secondary">Return Date</label>
+                  <input type="date" class="form-control rounded-3 border-0 bg-light py-2" 
+                         [(ngModel)]="returnDate" (change)="calculateTotal()">
+                </div>
+              </div>
 
-          <button class="btn btn-success w-100 py-3 rounded-3 fw-bold shadow-sm mt-4"
-                  [disabled]="totalPrice <= 0" (click)="confirmBooking()" data-bs-dismiss="modal">
-            Confirm Reservation
-          </button>
+              <div class="mt-4 p-4 rounded-4 bg-light">
+                <div class="d-flex justify-content-between mb-2 small text-muted">
+                  <span>Duration</span>
+                  <span class="fw-bold text-dark">{{totalDays}} Days</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center">
+                  <span class="fw-bold text-dark">Total Amount</span>
+                  <span class="text-success fw-bold fs-3">Rs. {{totalPrice}}</span>
+                </div>
+              </div>
+
+              <button class="btn btn-success w-100 py-3 rounded-3 fw-bold shadow-sm mt-4"
+                      [disabled]="totalPrice <= 0" (click)="confirmBooking()" data-bs-dismiss="modal">
+                Confirm Reservation
+              </button>
+            </div>
+
+          </div>
         </div>
       </div>
     </div>

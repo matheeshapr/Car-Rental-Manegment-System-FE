@@ -66,3 +66,24 @@
 .text-success { color: #10b981 !important; }
 .btn-success { background-color: #10b981 !important; border: none; }
 .btn-success:hover { background-color: #059669 !important; }
+
+.filter-card { margin-top: -55px; z-index: 100; position: relative; }
+.mt-n4 { margin-top: -3.5rem !important; }
+
+.bg-dark { background: linear-gradient(135deg, #1f2937 0%, #111827 100%) !important; }
+
+.car-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1) !important;
+  transition: 0.3s;
+}
+
+.book-btn { background-color: #10b981; border: none; }
+.book-btn:hover { background-color: #059669; }
+
+.form-control:focus {
+    border-color: #10b981 !important;
+    box-shadow: none !important;
+}
+
+.extra-small { font-size: 0.7rem; }
