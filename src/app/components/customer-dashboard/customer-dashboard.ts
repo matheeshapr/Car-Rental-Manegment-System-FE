@@ -1,8 +1,8 @@
 import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { HttpClient } from '@angular/common/http';
 import { CarService } from '../../services/car';
-import { HttpClient } from '@angular/common/http'
 
 @Component({
   selector: 'app-customer-dashboard',
@@ -15,14 +15,17 @@ export class CustomerDashboardComponent implements OnInit {
   cars: any[] = [];
   filteredCars: any[] = [];
   
-  // Booking Logic Variables
   selectedCar: any = null;
   pickupDate: string = '';
   returnDate: string = '';
   totalDays: number = 0;
   totalPrice: number = 0;
 
-  constructor(private http: HttpClient, private carService: CarService, private cdr: ChangeDetectorRef) { }
+  constructor(
+    private http: HttpClient, 
+    private carService: CarService, 
+    private cdr: ChangeDetectorRef
+  ) { }
 
   ngOnInit(): void {
     this.loadCars();
@@ -35,7 +38,7 @@ export class CustomerDashboardComponent implements OnInit {
         this.filteredCars = data;
         this.cdr.detectChanges();
       },
-      error: (err) => console.error("Error loading cars", err)
+      error: (err) => console.error(err)
     });
   }
 
@@ -73,25 +76,25 @@ export class CustomerDashboardComponent implements OnInit {
       const end = new Date(this.returnDate);
       const diff = end.getTime() - start.getTime();
       this.totalDays = Math.ceil(diff / (1000 * 3600 * 24));
-      
       this.totalPrice = this.totalDays > 0 ? this.totalDays * this.selectedCar.dailyRate : 0;
     }
   }
 
   confirmBooking() {
-    const bookingPayload = {
+    const payload = {
       carId: this.selectedCar.id,
       pickupDate: this.pickupDate,
       returnDate: this.returnDate,
       totalAmount: this.totalPrice,
-      //customerEmail: 'matheesha@example.com'
+      customerEmail: 'matheesha@pivotcode.com'
     };
-   this.http.post('http://localhost:8080/bookings/add', bookingPayload).subscribe({
-    next: (res) => {
-      alert("Booking Successful! The car is now reserved.");
-      this.loadCars();
-    },
-    error: (err) => alert("Booking Failed!")
-  });
+
+    this.http.post('http://localhost:8080/bookings/add', payload).subscribe({
+      next: (res) => {
+        alert("Booking Successful! Reservation confirmed.");
+        this.loadCars();
+      },
+      error: (err) => alert("Booking Failed!")
+    });
   }
 }
