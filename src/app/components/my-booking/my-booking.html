@@ -1,0 +1,81 @@
+<div class="booking-history-container bg-light min-vh-100 pt-5">
+  <div class="container mt-5">
+    
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <div>
+        <h2 class="fw-bold text-dark mb-1">My Booking History</h2>
+        <p class="text-muted small">View and manage all your vehicle reservations in one place.</p>
+      </div>
+      <button class="btn btn-dark rounded-pill px-4" routerLink="/customer-dashboard">
+        <i class="bi bi-plus-lg me-2"></i>New Booking
+      </button>
+    </div>
+
+    <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+          <thead class="bg-white border-bottom">
+            <tr>
+              <th class="ps-4 py-3 text-secondary small fw-bold text-uppercase">Vehicle Details</th>
+              <th class="py-3 text-secondary small fw-bold text-uppercase">Duration</th>
+              <th class="py-3 text-secondary small fw-bold text-uppercase">Total Amount</th>
+              <th class="py-3 text-secondary small fw-bold text-uppercase">Status</th>
+              <th class="py-3 text-center text-secondary small fw-bold text-uppercase">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (booking of myBookings; track booking.id) {
+              <tr>
+                <td class="ps-4 py-3">
+                  <div class="d-flex align-items-center">
+                    <div class="icon-box bg-light-green text-success me-3">
+                      <i class="bi bi-car-front-fill"></i>
+                    </div>
+                    <div>
+                      <div class="fw-bold text-dark">Vehicle ID: #{{booking.carId}}</div>
+                      <small class="text-muted">Booking Reference: #{{booking.id}}</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="py-3">
+                  <div class="small fw-semibold text-dark">{{booking.pickupDate | date:'mediumDate'}}</div>
+                  <div class="extra-small text-muted">to {{booking.returnDate | date:'mediumDate'}}</div>
+                </td>
+                <td class="py-3">
+                  <span class="fw-bold text-dark">Rs. {{booking.totalAmount}}</span>
+                </td>
+                <td class="py-3">
+                  <span class="badge rounded-pill px-3 py-2 fw-semibold" 
+                        [ngClass]="{
+                          'bg-success-light text-success': booking.status === 'APPROVED',
+                          'bg-warning-light text-warning': booking.status === 'PENDING',
+                          'bg-danger-light text-danger': booking.status === 'CANCELLED'
+                        }">
+                    {{booking.status}}
+                  </span>
+                </td>
+                <td class="py-3 text-center">
+                  @if (booking.status === 'PENDING') {
+                    <button class="btn btn-outline-danger btn-sm rounded-3 px-3 fw-bold" (click)="onCancel(booking.id)">
+                      Cancel
+                    </button>
+                  } @else {
+                    <span class="text-muted small italic">No Actions</span>
+                  }
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+
+        @if (myBookings.length === 0) {
+          <div class="text-center py-5">
+            <i class="bi bi-calendar-x display-1 text-muted opacity-25"></i>
+            <h4 class="fw-bold text-secondary mt-3">No Bookings Found</h4>
+            <p class="text-muted">You haven't made any reservations yet.</p>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</div>
