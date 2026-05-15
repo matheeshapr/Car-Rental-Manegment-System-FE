@@ -25,7 +25,7 @@ export const routes: Routes = [
         loadComponent: () => import('./components/customer-dashboard/customer-dashboard').then(m => m.CustomerDashboardComponent)
     },
     {
-        path: 'my-booking',
+        path: 'my-bookings',
         loadComponent: () => import('./components/my-booking/my-booking').then(m => m.MyBookingsComponent)
     }
 ];
