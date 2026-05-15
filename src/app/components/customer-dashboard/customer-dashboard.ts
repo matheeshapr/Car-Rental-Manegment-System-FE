@@ -1,9 +1,10 @@
-import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef, Inject, PLATFORM_ID } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
 import { CarService } from '../../services/car';
 import { RouterModule } from '@angular/router';
+import { isPlatformBrowser } from '@angular/common';
 
 @Component({
   selector: 'app-customer-dashboard',
@@ -21,8 +22,10 @@ export class CustomerDashboardComponent implements OnInit {
   returnDate: string = '';
   totalDays: number = 0;
   totalPrice: number = 0;
+  userName: string = '';
 
   constructor(
+    @Inject(PLATFORM_ID) private platformId: Object,
     private http: HttpClient, 
     private carService: CarService, 
     private cdr: ChangeDetectorRef
@@ -30,8 +33,12 @@ export class CustomerDashboardComponent implements OnInit {
 
   ngOnInit(): void {
     this.loadCars();
-  }
 
+    if (isPlatformBrowser(this.platformId)) {
+      const savedName = localStorage.getItem('userName');
+      this.userName = savedName ? savedName : 'Guest';
+    }
+  }
   loadCars() {
     this.carService.getAllCars().subscribe({
       next: (data) => {
