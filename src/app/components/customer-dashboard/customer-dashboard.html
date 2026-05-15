@@ -8,8 +8,8 @@
         <a routerLink="/my-bookings" class="text-white text-decoration-none me-4 small fw-bold opacity-75 nav-hover">
           <i class="bi bi-calendar-check me-1"></i> My Bookings
         </a>
-        
-        <span class="text-white me-3 d-none d-sm-inline small opacity-75">Welcome, Customer!</span>
+
+        <span class="text-white me-3 d-none d-sm-inline small opacity-75">Welcome, {{userName}}!</span>
         <button class="btn btn-danger btn-sm rounded-pill px-4 shadow-sm fw-bold border-0">Logout</button>
       </div>
     </div>
@@ -32,12 +32,13 @@
             <span class="input-group-text bg-light border-0 rounded-start-pill ps-4">
               <i class="bi bi-search text-success"></i>
             </span>
-            <input type="text" class="form-control border-0 bg-light rounded-pill-end py-2 ps-2" 
-                   placeholder="Search by brand or model..." (input)="onSearch($event)">
+            <input type="text" class="form-control border-0 bg-light rounded-pill-end py-2 ps-2"
+              placeholder="Search by brand or model..." (input)="onSearch($event)">
           </div>
         </div>
         <div class="col-md-3">
-          <select class="form-select rounded-pill py-2 border-0 bg-light px-4 fw-bold text-secondary" (change)="onPriceFilter($event)">
+          <select class="form-select rounded-pill py-2 border-0 bg-light px-4 fw-bold text-secondary"
+            (change)="onPriceFilter($event)">
             <option value="all">Any Price</option>
             <option value="low">Below Rs. 5,000</option>
             <option value="mid">Rs. 5,000 - 10,000</option>
@@ -56,36 +57,36 @@
   <div class="container py-5 mt-3">
     <div class="row g-4">
       @for (car of filteredCars; track car.id) {
-        <div class="col-lg-4 col-md-6">
-          <div class="card h-100 border-0 shadow-sm car-card rounded-4 overflow-hidden position-relative">
-            <div class="img-wrapper position-relative">
-              <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?q=80&w=800" 
-                   class="card-img-top" alt="Car Image">
-              <span class="badge position-absolute top-0 end-0 m-3 px-3 py-2 rounded-pill shadow-sm"
-                    [ngClass]="car.status === 'AVAILABLE' ? 'bg-success' : 'bg-warning text-dark'">
-                <i class="bi bi-check-circle-fill me-1"></i> {{ car.status }}
-              </span>
-            </div>
+      <div class="col-lg-4 col-md-6">
+        <div class="card h-100 border-0 shadow-sm car-card rounded-4 overflow-hidden position-relative">
+          <div class="img-wrapper position-relative">
+            <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?q=80&w=800" class="card-img-top"
+              alt="Car Image">
+            <span class="badge position-absolute top-0 end-0 m-3 px-3 py-2 rounded-pill shadow-sm"
+              [ngClass]="car.status === 'AVAILABLE' ? 'bg-success' : 'bg-warning text-dark'">
+              <i class="bi bi-check-circle-fill me-1"></i> {{ car.status }}
+            </span>
+          </div>
 
-            <div class="card-body p-4">
-              <div class="d-flex justify-content-between align-items-start mb-3">
-                <div>
-                  <h5 class="fw-bold m-0 text-dark">{{car.brand}}</h5>
-                  <small class="text-muted text-uppercase fw-bold">{{car.model}}</small>
-                </div>
-                <div class="text-end">
-                  <span class="text-success fw-bold fs-5 d-block">Rs. {{car.dailyRate}}</span>
-                  <small class="text-muted extra-small">/ per day</small>
-                </div>
+          <div class="card-body p-4">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+              <div>
+                <h5 class="fw-bold m-0 text-dark">{{car.brand}}</h5>
+                <small class="text-muted text-uppercase fw-bold">{{car.model}}</small>
               </div>
-
-              <button class="btn btn-success w-100 py-2 fw-bold shadow-sm book-btn rounded-3"
-                      data-bs-toggle="modal" data-bs-target="#bookingModal" (click)="openBookingModal(car)">
-                Book This Car
-              </button>
+              <div class="text-end">
+                <span class="text-success fw-bold fs-5 d-block">Rs. {{car.dailyRate}}</span>
+                <small class="text-muted extra-small">/ per day</small>
+              </div>
             </div>
+
+            <button class="btn btn-success w-100 py-2 fw-bold shadow-sm book-btn rounded-3" data-bs-toggle="modal"
+              data-bs-target="#bookingModal" (click)="openBookingModal(car)">
+              Book This Car
+            </button>
           </div>
         </div>
+      </div>
       }
     </div>
   </div>
@@ -95,13 +96,14 @@
       <div class="modal-content border-0 rounded-4 shadow-lg overflow-hidden">
         <div class="modal-body p-0">
           <div class="row g-0">
-            
-            <div class="col-md-5 bg-dark p-4 d-flex flex-column justify-content-center align-items-center text-center text-white">
-              <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?q=80&w=800" 
-                   class="img-fluid rounded-3 mb-4 shadow-lg" style="max-height: 200px; object-fit: cover;">
+
+            <div
+              class="col-md-5 bg-dark p-4 d-flex flex-column justify-content-center align-items-center text-center text-white">
+              <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?q=80&w=800"
+                class="img-fluid rounded-3 mb-4 shadow-lg" style="max-height: 200px; object-fit: cover;">
               <h3 class="fw-bold mb-1">{{selectedCar?.brand}}</h3>
               <p class="text-success fw-bold text-uppercase small mb-4">{{selectedCar?.model}}</p>
-              
+
               <div class="w-100 px-3 small opacity-75">
                 <div class="d-flex justify-content-between mb-2 border-bottom border-secondary pb-1">
                   <span><i class="bi bi-gear-fill me-2"></i> Transmission</span>
@@ -115,19 +117,20 @@
             </div>
 
             <div class="col-md-7 p-5 bg-white position-relative">
-              <button type="button" class="btn-close position-absolute top-0 end-0 m-4" data-bs-dismiss="modal"></button>
+              <button type="button" class="btn-close position-absolute top-0 end-0 m-4"
+                data-bs-dismiss="modal"></button>
               <h4 class="fw-bold text-dark mb-4">Reserve Vehicle</h4>
 
               <div class="row g-3">
                 <div class="col-md-6">
                   <label class="form-label small fw-bold text-secondary">Pick-up Date</label>
-                  <input type="date" class="form-control rounded-3 border-0 bg-light py-2" 
-                         [(ngModel)]="pickupDate" (change)="calculateTotal()">
+                  <input type="date" class="form-control rounded-3 border-0 bg-light py-2" [(ngModel)]="pickupDate"
+                    (change)="calculateTotal()">
                 </div>
                 <div class="col-md-6">
                   <label class="form-label small fw-bold text-secondary">Return Date</label>
-                  <input type="date" class="form-control rounded-3 border-0 bg-light py-2" 
-                         [(ngModel)]="returnDate" (change)="calculateTotal()">
+                  <input type="date" class="form-control rounded-3 border-0 bg-light py-2" [(ngModel)]="returnDate"
+                    (change)="calculateTotal()">
                 </div>
               </div>
 
@@ -142,8 +145,8 @@
                 </div>
               </div>
 
-              <button class="btn btn-success w-100 py-3 rounded-3 fw-bold shadow-sm mt-4"
-                      [disabled]="totalPrice <= 0" (click)="confirmBooking()" data-bs-dismiss="modal">
+              <button class="btn btn-success w-100 py-3 rounded-3 fw-bold shadow-sm mt-4" [disabled]="totalPrice <= 0"
+                (click)="confirmBooking()" data-bs-dismiss="modal">
                 Confirm Reservation
               </button>
             </div>
