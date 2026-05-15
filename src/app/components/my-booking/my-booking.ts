@@ -12,26 +12,33 @@ import { RouterModule } from '@angular/router';
 })
 export class MyBookingsComponent implements OnInit {
   myBookings: any[] = [];
-  userName: string = 'Matheesha';
+  userName: string = '';
 
-  constructor(private BookingService: BookingService) { }
+  constructor(private bookingService: BookingService) { }
 
   ngOnInit(): void {
-    this.loadUserBookings();
+    const savedName = localStorage.getItem('userName');
+    
+    if (savedName) {
+      this.userName = savedName;
+      this.loadUserBookings();
+    } else {
+      console.error("No user found! Please login.");
+    }
   }
 
   loadUserBookings() {
-    this.BookingService.getUserBookings(this.userName).subscribe({
+    this.bookingService.getUserBookings(this.userName).subscribe({
       next: (data) => {
         this.myBookings = data;
       },
-      error: (err) => console.error("Error fetching bookings", err)
+      error: (err) => console.error(err)
     });
   }
 
   onCancel(id: number) {
     if (confirm("Are you sure you want to cancel this booking?")) {
-      this.BookingService.cancelBooking(id).subscribe({
+      this.bookingService.cancelBooking(id).subscribe({
         next: (res) => {
           alert("Booking Cancelled!");
           this.loadUserBookings();
@@ -41,3 +48,16 @@ export class MyBookingsComponent implements OnInit {
     }
   }
 }
+
+//   onCancel(id: number) {
+//     if (confirm("Are you sure you want to cancel this booking?")) {
+//       this.BookingService.cancelBooking(id).subscribe({
+//         next: (res) => {
+//           alert("Booking Cancelled!");
+//           this.loadUserBookings();
+//         },
+//         error: (err) => alert("Failed to cancel booking")
+//       });
+//     }
+//   }
+// }
