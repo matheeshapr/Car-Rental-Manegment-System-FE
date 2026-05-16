@@ -5,6 +5,7 @@ import { HttpClient } from '@angular/common/http';
 import { CarService } from '../../services/car';
 import { RouterModule } from '@angular/router';
 import { isPlatformBrowser } from '@angular/common';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-customer-dashboard',
@@ -16,7 +17,7 @@ import { isPlatformBrowser } from '@angular/common';
 export class CustomerDashboardComponent implements OnInit {
   cars: any[] = [];
   filteredCars: any[] = [];
-  
+
   selectedCar: any = null;
   pickupDate: string = '';
   returnDate: string = '';
@@ -26,9 +27,10 @@ export class CustomerDashboardComponent implements OnInit {
 
   constructor(
     @Inject(PLATFORM_ID) private platformId: Object,
-    private http: HttpClient, 
-    private carService: CarService, 
-    private cdr: ChangeDetectorRef
+    private http: HttpClient,
+    private carService: CarService,
+    private cdr: ChangeDetectorRef,
+    private router: Router
   ) { }
 
   ngOnInit(): void {
@@ -52,8 +54,8 @@ export class CustomerDashboardComponent implements OnInit {
 
   onSearch(event: any) {
     const searchTerm = event.target.value.toLowerCase();
-    this.filteredCars = this.cars.filter(car => 
-      car.brand.toLowerCase().includes(searchTerm) || 
+    this.filteredCars = this.cars.filter(car =>
+      car.brand.toLowerCase().includes(searchTerm) ||
       car.model.toLowerCase().includes(searchTerm)
     );
   }
@@ -89,20 +91,30 @@ export class CustomerDashboardComponent implements OnInit {
   }
 
   confirmBooking() {
-    const payload = {
-      carId: this.selectedCar.id,
-      pickupDate: this.pickupDate,
-      returnDate: this.returnDate,
-      totalAmount: this.totalPrice,
-      customerEmail: 'matheesha@pivotcode.com'
-    };
+  const payload = {
+    car: { id: this.selectedCar.id },
+    pickupDate: this.pickupDate, 
+    returnDate: this.returnDate,
+    totalAmount: this.totalPrice,
+    customerName: this.userName,
+    customerEmail: 'matheesha@pivotcode.com',
+    status: 'PENDING'
+  };
 
-    this.http.post('http://localhost:8080/bookings/add', payload).subscribe({
-      next: (res) => {
-        alert("Booking Successful! Reservation confirmed.");
-        this.loadCars();
-      },
-      error: (err) => alert("Booking Failed!")
-    });
-  }
+  console.log("Sending Booking Payload: ", payload);
+
+  this.http.post('http://localhost:8080/bookings/add', payload, { responseType: 'text' }).subscribe({
+    next: (res) => {
+      alert("Booking Successful!");
+      
+      document.getElementById('closeBookingModal')?.click(); 
+      
+      this.router.navigate(['/my-bookings']);
+    },
+    error: (err) => {
+      console.error("Booking Error Detail: ", err);
+      alert("Booking Failed! Check console log.");
+    }
+  });
+}
 }
