@@ -1,6 +1,6 @@
 <div class="booking-history-container bg-light min-vh-100 pt-5">
   <div class="container mt-5">
-    
+
     <div class="d-flex justify-content-between align-items-center mb-4">
       <div>
         <h2 class="fw-bold text-dark mb-1">My Booking History</h2>
@@ -25,55 +25,52 @@
           </thead>
           <tbody>
             @for (booking of myBookings; track booking.id) {
-              <tr>
-                <td class="ps-4 py-3">
-                  <div class="d-flex align-items-center">
-                    <div class="icon-box bg-light-green text-success me-3">
-                      <i class="bi bi-car-front-fill"></i>
-                    </div>
-                    <div>
-                      <div class="fw-bold text-dark">Vehicle ID: #{{booking.carId}}</div>
-                      <small class="text-muted">Booking Reference: #{{booking.id}}</small>
-                    </div>
+            <tr>
+              <td class="ps-4 py-3">
+                <div class="d-flex align-items-center">
+                  <div class="icon-box bg-light-green text-success me-3">
+                    <i class="bi bi-car-front-fill"></i>
                   </div>
-                </td>
-                <td class="py-3">
-                  <div class="small fw-semibold text-dark">{{booking.pickupDate | date:'mediumDate'}}</div>
-                  <div class="extra-small text-muted">to {{booking.returnDate | date:'mediumDate'}}</div>
-                </td>
-                <td class="py-3">
-                  <span class="fw-bold text-dark">Rs. {{booking.totalAmount}}</span>
-                </td>
-                <td class="py-3">
-                  <span class="badge rounded-pill px-3 py-2 fw-semibold" 
-                        [ngClass]="{
-                          'bg-success-light text-success': booking.status === 'APPROVED',
-                          'bg-warning-light text-warning': booking.status === 'PENDING',
-                          'bg-danger-light text-danger': booking.status === 'CANCELLED'
-                        }">
-                    {{booking.status}}
-                  </span>
-                </td>
-                <td class="py-3 text-center">
-                  @if (booking.status === 'PENDING') {
-                    <button class="btn btn-outline-danger btn-sm rounded-3 px-3 fw-bold" (click)="onCancel(booking.id)">
-                      Cancel
-                    </button>
-                  } @else {
-                    <span class="text-muted small italic">No Actions</span>
-                  }
-                </td>
-              </tr>
+                  <div>
+                    <div class="fw-bold text-dark">Vehicle ID: #{{booking.carId}}</div>
+                    <small class="text-muted">Booking Reference: #{{booking.id}}</small>
+                  </div>
+                </div>
+              </td>
+              <td class="py-3">
+                <div class="small fw-semibold text-dark">{{booking.pickupDate | date:'mediumDate'}}</div>
+                <div class="extra-small text-muted">to {{booking.returnDate | date:'mediumDate'}}</div>
+              </td>
+              <td class="py-3">
+                <span class="fw-bold text-dark">Rs. {{booking.totalAmount}}</span>
+              </td>
+
+              <td class="py-3">
+                <span class="badge bg-secondary rounded-pill px-3 py-2 fw-semibold">
+                  {{ booking.status ? booking.status : 'EMPTY_STATUS' }}
+                </span>
+              </td>
+
+              <td class="py-3 text-center">
+                @if (booking.status === 'PENDING' || booking.status === 'pending') {
+                <button class="btn btn-outline-danger btn-sm rounded-3 px-3 fw-bold" (click)="onCancel(booking.id)">
+                  Cancel
+                </button>
+                } @else {
+                <span class="text-muted small italic">No Actions</span>
+                }
+              </td>
+            </tr>
             }
           </tbody>
         </table>
 
         @if (myBookings.length === 0) {
-          <div class="text-center py-5">
-            <i class="bi bi-calendar-x display-1 text-muted opacity-25"></i>
-            <h4 class="fw-bold text-secondary mt-3">No Bookings Found</h4>
-            <p class="text-muted">You haven't made any reservations yet.</p>
-          </div>
+        <div class="text-center py-5">
+          <i class="bi bi-calendar-x display-1 text-muted opacity-25"></i>
+          <h4 class="fw-bold text-secondary mt-3">No Bookings Found</h4>
+          <p class="text-muted">You haven't made any reservations yet.</p>
+        </div>
         }
       </div>
     </div>
