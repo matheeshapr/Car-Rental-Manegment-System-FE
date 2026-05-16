@@ -1,0 +1,25 @@
+.icon-box {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    font-size: 1.2rem;
+}
+
+.bg-light-green { background-color: #e8f5e9; }
+
+/* Status Badge Light Colors */
+.bg-success-light { background-color: #d1fae5; color: #065f46 !important; }
+.bg-warning-light { background-color: #fef3c7; color: #92400e !important; }
+.bg-danger-light { background-color: #fee2e2; color: #991b1b !important; }
+
+.extra-small { font-size: 0.75rem; }
+
+.table-hover tbody tr:hover {
+    background-color: #f8f9fa;
+    transition: 0.3s;
+}
+
+.italic { font-style: italic; }
