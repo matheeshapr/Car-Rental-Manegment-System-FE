@@ -56,3 +56,21 @@
     padding: 18px 15px;
     border-color: #f3f4f6;
 }
+
+.bg-light-green {
+    background-color: #e8f5e9;
+}
+.bg-light-orange {
+    background-color: #fff3e0;
+}
+.bg-success-light {
+    background-color: #d1fae5;
+    color: #065f46 !important;
+}
+.bg-warning-light {
+    background-color: #fef3c7;
+    color: #92400e !important;
+}
+.rounded-pill {
+    border-radius: 50px !important;
+}
