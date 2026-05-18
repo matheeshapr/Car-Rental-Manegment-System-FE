@@ -12,6 +12,7 @@
 }
 
 .extra-small { font-size: 0.75rem; }
+.italic { font-style: italic; }
 
 .stat-card {
     border-radius: 20px;
@@ -34,12 +35,21 @@
 }
 
 /* Custom Palette */
-.bg-light-green { background-color: #ecfdf5; }
-.bg-light-blue { background-color: #eff6ff; }
-.bg-light-orange { background-color: #fffbeb; }
+.bg-light-green { background-color: #e8f5e9; }
+.bg-light-orange { background-color: #fff3e0; }
 
-.bg-success-light { background-color: #d1fae5; }
-.bg-warning-light { background-color: #fef3c7; }
+.bg-success-light {
+    background-color: #d1fae5;
+    color: #065f46 !important;
+}
+.bg-warning-light {
+    background-color: #fef3c7;
+    color: #92400e !important;
+}
+.bg-danger-light {
+    background-color: #fee2e2;
+    color: #991b1b !important;
+}
 
 .btn-success { background-color: #10b981; border: none; }
 .btn-success:hover { background-color: #059669; }
@@ -57,12 +67,38 @@
     border-color: #f3f4f6;
 }
 
-.bg-light-green {
-    background-color: #e8f5e9;
+.rounded-pill {
+    border-radius: 50px !important;
 }
-.bg-light-orange {
-    background-color: #fff3e0;
+
+.extra-small { font-size: 0.75rem; }
+.italic { font-style: italic; }
+
+.stat-card {
+    border-radius: 20px;
+    background-color: white;
+    transition: all 0.3s ease;
 }
+
+.stat-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05) !important;
+}
+
+.icon-box {
+    width: 55px;
+    height: 55px;
+    border-radius: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.6rem;
+}
+
+/* Color Palette */
+.bg-light-green { background-color: #e8f5e9; }
+.bg-light-orange { background-color: #fff3e0; }
+
 .bg-success-light {
     background-color: #d1fae5;
     color: #065f46 !important;
@@ -71,6 +107,27 @@
     background-color: #fef3c7;
     color: #92400e !important;
 }
+.bg-danger-light {
+    background-color: #fee2e2;
+    color: #991b1b !important;
+}
+
+.btn-success { background-color: #10b981; border: none; }
+.btn-success:hover { background-color: #059669; }
+
+.table thead th {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border: none;
+    padding: 15px;
+}
+
+.table tbody td {
+    padding: 18px 15px;
+    border-color: #f3f4f6;
+}
+
 .rounded-pill {
     border-radius: 50px !important;
 }

@@ -4,16 +4,16 @@
             <h4 class="text-success fw-bold"><i class="bi bi-car-front-fill me-2"></i>RentalPro</h4>
         </div>
         <div class="list-group list-group-flush">
-            <a href="#" class="list-group-item list-group-item-action bg-dark text-white active-link">
+            <a routerLink="/admin-dashboard/overview" routerLinkActive="active-link" class="list-group-item list-group-item-action bg-dark text-white py-3 border-0">
                 <i class="bi bi-speedometer2 me-2"></i> Dashboard
             </a>
-            <a href="#" class="list-group-item list-group-item-action bg-dark text-white py-3 border-0">
+            <a routerLink="/admin-dashboard/manage-cars" routerLinkActive="active-link" class="list-group-item list-group-item-action bg-dark text-white py-3 border-0">
                 <i class="bi bi-car-front me-2"></i> Manage Cars
             </a>
-            <a href="#" class="list-group-item list-group-item-action bg-dark text-white py-3 border-0">
+            <a routerLink="/admin-dashboard/bookings" routerLinkActive="active-link" class="list-group-item list-group-item-action bg-dark text-white py-3 border-0">
                 <i class="bi bi-calendar-check me-2"></i> Bookings
             </a>
-            <a href="#" class="list-group-item list-group-item-action bg-dark text-white py-3 border-0">
+            <a routerLink="/admin-dashboard/customers" routerLinkActive="active-link" class="list-group-item list-group-item-action bg-dark text-white py-3 border-0">
                 <i class="bi bi-people me-2"></i> Customers
             </a>
         </div>
@@ -33,136 +33,8 @@
         </nav>
 
         <div class="container-fluid p-4">
-
-            <div class="row g-4 mb-5">
-                <div class="col-md-4">
-                    <div class="card border-0 shadow-sm p-4 stat-card">
-                        <div class="d-flex align-items-center justify-content-between">
-                            <div>
-                                <p class="text-secondary small fw-bold text-uppercase mb-1">Total Cars</p>
-                                <h2 class="fw-bold mb-0">{{ cars.length }}</h2>
-                            </div>
-                            <div class="icon-box bg-light-green text-success">
-                                <i class="bi bi-collection"></i>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-4">
-                    <div class="card border-0 shadow-sm p-4 stat-card">
-                        <div class="d-flex align-items-center justify-content-between">
-                            <div>
-                                <p class="text-secondary small fw-bold text-uppercase mb-1">Available</p>
-                                <h2 class="fw-bold mb-0">18</h2>
-                            </div>
-                            <div class="icon-box bg-light-green text-success">
-                                <i class="bi bi-check2-circle"></i>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-4">
-                    <div class="card border-0 shadow-sm p-4 stat-card">
-                        <div class="d-flex align-items-center justify-content-between">
-                            <div>
-                                <p class="text-secondary small fw-bold text-uppercase mb-1">In Service</p>
-                                <h2 class="fw-bold mb-0">03</h2>
-                            </div>
-                            <div class="icon-box bg-light-orange text-warning">
-                                <i class="bi bi-tools"></i>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
-                <div class="card-header bg-white border-0 p-4 d-flex justify-content-between align-items-center">
-                    <h5 class="fw-bold m-0">Recent Fleet Status</h5>
-                    <button class="btn btn-success px-4 py-2 fw-bold shadow-sm rounded-pill" data-bs-toggle="modal"
-                        data-bs-target="#addCarModal">
-                        <i class="bi bi-plus-lg me-2"></i>Add New Car
-                    </button>
-                </div>
-                <div class="table-responsive p-0">
-                    <table class="table table-hover align-middle mb-0">
-                        <thead class="bg-light">
-                            <tr>
-                                <th class="ps-4">Vehicle Details</th>
-                                <th>Daily Rate</th>
-                                <th>Mileage</th>
-                                <th>Status</th>
-                                <th class="text-center">Actions</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr *ngFor="let car of cars">
-                                <td class="ps-4">
-                                    <div class="fw-bold text-dark">{{car.brand}}</div>
-                                    <small class="text-muted">{{car.model}}</small>
-                                </td>
-                                <td><span class="fw-semibold text-success">Rs. {{car.dailyRate}}</span></td>
-                                <td>{{car.currentMileage}} km</td>
-                                <td>
-                                    <span class="badge rounded-pill px-3 py-2"
-                                        [ngClass]="car.status === 'AVAILABLE' ? 'bg-success-light text-success' : 'bg-warning-light text-warning'">
-                                        {{car.status}}
-                                    </span>
-                                </td>
-                                <td class="text-center">
-                                    <button class="btn btn-light btn-sm rounded-3 me-2 text-success shadow-sm"><i
-                                            class="bi bi-pencil-square"></i></button>
-                                    <button class="btn btn-light btn-sm rounded-3 text-danger shadow-sm"
-                                        (click)="onDeleteCar(car.id)"><i class="bi bi-trash3"></i></button>
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
+            <router-outlet></router-outlet>
         </div>
-    </div>
-</div>
-
-<div class="modal fade" id="addCarModal" tabindex="-1" aria-labelledby="addCarModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content border-0 shadow rounded-4">
-            <div class="modal-header border-0 p-4">
-                <h5 class="modal-title fw-bold" id="addCarModalLabel">Register New Vehicle</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <form (ngSubmit)="onAddCar()">
-                <div class="modal-body px-4 py-2">
-                    <div class="mb-3">
-                        <label class="form-label small fw-bold text-secondary">Brand Name</label>
-                        <input type="text" class="form-control rounded-3" [(ngModel)]="newCar.brand" name="brand"
-                            placeholder="e.g., Toyota" required>
-                    </div>
-
-                    <div class="mb-3">
-                        <label class="form-label small fw-bold text-secondary">Model</label>
-                        <input type="text" class="form-control rounded-3" [(ngModel)]="newCar.model" name="model"
-                            placeholder="e.g., Prius" required>
-                    </div>
-
-                    <div class="mb-3">
-                        <label class="form-label small fw-bold text-secondary">Daily Rate (Rs.)</label>
-                        <input type="number" class="form-control rounded-3" [(ngModel)]="newCar.dailyRate"
-                            name="dailyRate" placeholder="e.g., 8500" required>
-                    </div>
-
-                    <div class="mb-3">
-                        <label class="form-label small fw-bold text-secondary">Current Mileage (km)</label>
-                        <input type="number" class="form-control rounded-3" [(ngModel)]="newCar.currentMileage"
-                            name="currentMileage" placeholder="e.g., 45000" required>
-                    </div>
-                </div>
-                <div class="modal-footer border-0 p-4">
-                    <button type="button" class="btn btn-light rounded-pill px-4" data-bs-toggle="modal"
-                        id="closeModal">Cancel</button>
-                    <button type="submit" class="btn btn-success rounded-pill px-4 shadow-sm">Save Vehicle</button>
-                </div>
-            </form>
-        </div>
+        
     </div>
 </div>
