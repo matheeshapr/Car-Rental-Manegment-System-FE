@@ -1,0 +1,64 @@
+<div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+    <div class="card-header bg-white border-0 p-4">
+        <h5 class="fw-bold m-0">Customer Reservations</h5>
+        <p class="text-muted small mb-0 mt-1">Review, Approve, or Reject incoming vehicle rental requests.</p>
+    </div>
+    <div class="table-responsive p-0">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="bg-light">
+                <tr>
+                    <th class="ps-4">Booking Ref</th>
+                    <th>Customer Info</th>
+                    <th>Vehicle Details</th>
+                    <th>Duration</th>
+                    <th>Revenue</th>
+                    <th>Current Status</th>
+                    <th class="text-center">Management</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let booking of allBookings">
+                    <td class="ps-4 fw-bold text-success">#{{booking.id}}</td>
+                    <td>
+                        <div class="fw-bold text-dark">{{booking.customerName}}</div>
+                        <small class="text-muted extra-small">{{booking.customerEmail}}</small>
+                    </td>
+                    <td>
+                        <div class="fw-semibold text-dark" *ngIf="booking.car">{{booking.car.brand}} {{booking.car.model}}</div>
+                        <small class="text-muted">Car ID: #{{booking.car?.id}}</small>
+                    </td>
+                    <td>
+                        <div class="small fw-semibold text-dark">{{booking.pickupDate | date:'mediumDate'}}</div>
+                        <div class="extra-small text-muted">to {{booking.returnDate | date:'mediumDate'}}</div>
+                    </td>
+                    <td><span class="fw-bold text-dark">Rs. {{booking.totalAmount | number}}</span></td>
+                    <td>
+                        <span class="badge rounded-pill px-3 py-2 fw-semibold"
+                            [ngClass]="{
+                              'bg-success-light text-success': booking.status === 'APPROVED',
+                              'bg-warning-light text-warning': booking.status === 'PENDING',
+                              'bg-danger-light text-danger': booking.status === 'CANCELLED' || booking.status === 'CANCELED'
+                            }">
+                            {{booking.status}}
+                        </span>
+                    </td>
+                    <td class="text-center">
+                        <div *ngIf="booking.status === 'PENDING' || booking.status === 'pending'" class="d-flex justify-content-center gap-2">
+                            <button class="btn btn-success btn-sm rounded-3 px-3 fw-bold shadow-sm" (click)="updateBookingStatus(booking.id, 'APPROVED')">
+                                Approve
+                            </button>
+                            <button class="btn btn-outline-danger btn-sm rounded-3 px-3 fw-bold shadow-sm" (click)="updateBookingStatus(booking.id, 'CANCELLED')">
+                                Reject
+                            </button>
+                        </div>
+                        <span *ngIf="booking.status !== 'PENDING' && booking.status !== 'pending'" class="text-muted small italic">Decision Made</span>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <div *ngIf="allBookings.length === 0" class="text-center py-5">
+            <i class="bi bi-calendar-x display-1 text-muted opacity-25"></i>
+            <h5 class="text-secondary fw-bold mt-3">No Reservations Logged</h5>
+        </div>
+    </div>
+</div>
