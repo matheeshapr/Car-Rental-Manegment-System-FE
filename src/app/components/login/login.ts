@@ -27,7 +27,13 @@ export class LoginComponent {
       next: (role: string) => {
         
         if (isPlatformBrowser(this.platformId)) {
+          localStorage.clear();
+
           localStorage.setItem('userName', 'Matheesha'); 
+
+          localStorage.setItem('email', this.email); 
+          
+          // console.log("Local Storage එකට ඊමේල් එක සේව් කලා:", this.email)
         }
 
         if (role === 'ADMIN') {
