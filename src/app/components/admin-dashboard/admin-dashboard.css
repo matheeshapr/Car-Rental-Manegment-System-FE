@@ -131,3 +131,15 @@
 .rounded-pill {
     border-radius: 50px !important;
 }
+
+.btn-orange {
+    background-color: #f97316; /* Orange Color */
+    border: none;
+}
+.btn-orange:hover {
+    background-color: #ea580c;
+}
+.bg-info-light {
+    background-color: #e0f2fe;
+    color: #0369a1 !important;
+}
