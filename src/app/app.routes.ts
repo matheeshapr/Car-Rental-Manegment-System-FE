@@ -36,6 +36,10 @@ export const routes: Routes = [
         loadComponent: () => import('./components/my-booking/my-booking').then(m => m.MyBookingsComponent)
     },
     {
+        path: 'profile',
+        loadComponent: () => import('./components/user-profile/user-profile').then(m => m.UserProfileComponent)
+    },
+    {
         path: 'admin-dashboard',
         component: AdminDashboardComponent,
         children: [
