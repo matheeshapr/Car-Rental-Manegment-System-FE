@@ -1,0 +1,158 @@
+<app-navbar></app-navbar>
+
+<div class="car-details-page bg-light min-vh-100 pb-5 pt-5 mt-4">
+
+  <!-- Loading State -->
+  <div *ngIf="isLoading" class="text-center py-5 my-5">
+    <div class="spinner-border text-danger" role="status" style="width: 3rem; height: 3rem; color: #ff3b00 !important;">
+      <span class="visually-hidden">Loading...</span>
+    </div>
+    <p class="text-muted mt-3 fw-bold">Loading Vehicle Details...</p>
+  </div>
+
+  <!-- Car Not Found Error State -->
+  <div *ngIf="!isLoading && !car" class="text-center py-5 my-5">
+    <i class="bi bi-exclamation-triangle text-warning display-1"></i>
+    <h3 class="fw-bold mt-3">Vehicle Not Found!</h3>
+    <p class="text-muted">The car you are looking for does not exist or has been removed.</p>
+    <a routerLink="/customer-dashboard" class="btn btn-dark rounded-pill px-4 mt-2">Back to Cars Fleet</a>
+  </div>
+
+  <!-- Main Content (Show only when car object exists) -->
+  <div *ngIf="!isLoading && car">
+
+    <!-- Hero Title Banner -->
+    <div class="container-fluid px-3 mb-4">
+      <div class="p-5 rounded-5 text-white text-center shadow-lg"
+        style="background: linear-gradient(rgba(11,15,28,0.8), rgba(11,15,28,0.9)), url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=1600') center/cover;">
+        <h1 class="display-4 fw-extrabold m-0" style="font-weight: 800;">{{ car?.brand }} {{ car?.model }}</h1>
+        <p class="text-white-50 mt-2 mb-0">
+          <a routerLink="/customer-dashboard" class="text-white text-decoration-none">Home</a> /
+          <a routerLink="/customer-dashboard" class="text-white text-decoration-none">Cars</a> /
+          <span style="color: #ff3b00;">{{ car?.brand }}</span>
+        </p>
+      </div>
+    </div>
+
+    <div class="container my-5">
+      <div class="row g-4">
+
+        <!-- Left Column: Car Image & Specs -->
+        <div class="col-lg-8">
+          <div class="card border-0 shadow-sm rounded-5 overflow-hidden mb-4 p-4 bg-white text-center">
+            <img [src]="car.imageUrl || 'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?q=80&w=1000'"
+              class="img-fluid rounded-4 mx-auto" style="max-height: 380px; object-fit: contain;" alt="Vehicle Image">
+          </div>
+
+          <div class="card border-0 shadow-sm rounded-5 p-4 bg-white">
+            <h4 class="fw-bold mb-4 text-dark">Technical Specifications</h4>
+
+            <div class="row g-3">
+              <div class="col-md-4 col-6">
+                <div class="p-3 rounded-4 bg-light text-center border-0">
+                  <i class="bi bi-gear fs-3" style="color: #ff3b00;"></i>
+                  <p class="text-muted small mb-1 mt-2">Transmission</p>
+                  <h6 class="fw-bold m-0">Automatic</h6>
+                </div>
+              </div>
+
+              <div class="col-md-4 col-6">
+                <div class="p-3 rounded-4 bg-light text-center border-0">
+                  <i class="bi bi-fuel-pump fs-3" style="color: #ff3b00;"></i>
+                  <p class="text-muted small mb-1 mt-2">Fuel Type</p>
+                  <h6 class="fw-bold m-0">Petrol</h6>
+                </div>
+              </div>
+
+              <div class="col-md-4 col-6">
+                <div class="p-3 rounded-4 bg-light text-center border-0">
+                  <i class="bi bi-people fs-3" style="color: #ff3b00;"></i>
+                  <p class="text-muted small mb-1 mt-2">Passengers</p>
+                  <h6 class="fw-bold m-0">{{ car.passengerCapacity || 5 }} Seats</h6>
+                </div>
+              </div>
+
+              <div class="col-md-4 col-6">
+                <div class="p-3 rounded-4 bg-light text-center border-0">
+                  <i class="bi bi-door-closed fs-3" style="color: #ff3b00;"></i>
+                  <p class="text-muted small mb-1 mt-2">Doors</p>
+                  <h6 class="fw-bold m-0">4 Doors</h6>
+                </div>
+              </div>
+
+              <div class="col-md-4 col-6">
+                <div class="p-3 rounded-4 bg-light text-center border-0">
+                  <i class="bi bi-snow fs-3" style="color: #ff3b00;"></i>
+                  <p class="text-muted small mb-1 mt-2">Air Condition</p>
+                  <h6 class="fw-bold m-0">Yes</h6>
+                </div>
+              </div>
+
+              <div class="col-md-4 col-6">
+                <div class="p-3 rounded-4 bg-light text-center border-0">
+                  <i class="bi bi-shield-check fs-3" style="color: #ff3b00;"></i>
+                  <p class="text-muted small mb-1 mt-2">Insurance</p>
+                  <h6 class="fw-bold m-0">Full Covered</h6>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Booking Form -->
+        <div class="col-lg-4">
+          <div class="card border-0 shadow-sm rounded-5 p-4 bg-white sticky-top" style="top: 100px;">
+
+            <div class="mb-3">
+              <span class="text-muted small">Daily Rate</span>
+              <div class="d-flex align-items-baseline gap-1">
+                <h2 class="fw-extrabold text-dark m-0" style="font-weight: 800;">Rs. {{ car.dailyRate }}</h2>
+                <span class="text-muted">/ Day</span>
+              </div>
+            </div>
+
+            <hr class="text-muted opacity-25">
+
+            <h5 class="fw-bold mb-3">Book This Vehicle</h5>
+
+            <div class="mb-3">
+              <label class="form-label small fw-bold text-secondary">Pick-up Date</label>
+              <input type="date" class="form-control rounded-3 bg-light border-0 py-2" [(ngModel)]="pickupDate"
+                (change)="calculateTotal()">
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label small fw-bold text-secondary">Return Date</label>
+              <input type="date" class="form-control rounded-3 bg-light border-0 py-2" [(ngModel)]="returnDate"
+                (change)="calculateTotal()">
+            </div>
+
+            <div class="p-3 rounded-4 bg-light mb-4 mt-3">
+              <div class="d-flex justify-content-between small text-muted mb-2">
+                <span>Duration:</span>
+                <span class="fw-bold text-dark">{{ totalDays }} Days</span>
+              </div>
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="fw-bold text-dark">Total Price:</span>
+                <span class="fs-4 fw-bold" style="color: #ff3b00;">Rs. {{ totalPrice }}</span>
+              </div>
+            </div>
+
+            <button
+              class="btn btn-danger w-100 py-3 rounded-pill fw-bold shadow-sm d-flex align-items-center justify-content-center gap-2"
+              style="background-color: #ff3b00; border: none;" [disabled]="totalPrice <= 0" (click)="confirmBooking()">
+              <span>Confirm Booking Now</span>
+              <i class="bi bi-arrow-up-right"></i>
+            </button>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<app-footer></app-footer>
