@@ -1,95 +1,158 @@
-.filter-card {
-    margin-top: -55px;
-    z-index: 100;
-    position: relative;
-    border: 1px solid rgba(0,0,0,0.05);
+/* NovaRide Color Palette & Fonts */
+:root {
+  --nova-orange: #ff3b00;
+  --nova-orange-hover: #e03400;
+  --nova-dark: #0b0f1c;
+  --nova-dark-card: #151b28;
+  --nova-bg: #f8f9fa;
+  --nova-lime: #d4f038;
 }
 
-.car-card {
-  border-radius: 20px;
+body {
+  background-color: var(--nova-bg);
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  color: #111111;
+}
+
+/* NovaRide Hero Banner */
+.nova-hero {
+  background: linear-gradient(rgba(11, 15, 28, 0.75), rgba(11, 15, 28, 0.85)), 
+              url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=1600') center/cover no-repeat;
+  border-radius: 28px;
+  margin: 15px;
+}
+
+/* NovaRide Primary Button with Arrow Icon */
+.btn-nova-orange {
+  background-color: var(--nova-orange);
+  color: #ffffff;
+  border: none;
+  font-weight: 700;
   transition: all 0.3s ease;
-  background-color: #ffffff;
 }
 
-.car-card:hover {
-  transform: translateY(-10px);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1) !important;
+.btn-nova-orange:hover {
+  background-color: var(--nova-orange-hover);
+  color: #ffffff;
+  transform: translateY(-2px);
 }
 
-.card-img-top {
-  height: 220px;
-  object-fit: cover;
-}
-
-.book-btn {
-  background-color: #10b981;
+/* NovaRide Circular Arrow Icon Button */
+.btn-arrow-icon {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  background-color: var(--nova-orange);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
   border: none;
   transition: all 0.3s ease;
 }
 
-.book-btn:hover {
-  background-color: #059669;
+.btn-arrow-icon:hover {
+  transform: rotate(45deg);
+  background-color: var(--nova-dark);
+}
+
+/* NovaRide Card Style */
+.nova-card {
+  border-radius: 24px;
+  border: 1px solid #f0f0f0;
+  transition: all 0.3s ease;
+  background: #ffffff;
+}
+
+.nova-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 30px rgba(0, 0, 0, 0.08) !important;
+}
+
+/* Custom Background Gradient to show off Glass Effect */
+.glass-wrapper {
+  background: radial-gradient(circle at 10% 20%, rgba(255, 59, 0, 0.08) 0%, transparent 40%),
+              radial-gradient(circle at 90% 80%, rgba(15, 23, 42, 0.05) 0%, transparent 40%),
+              #f4f6f9;
+}
+
+/* Glass Hero Banner */
+.glass-hero {
+  background: linear-gradient(135deg, rgba(11, 15, 28, 0.88), rgba(21, 27, 40, 0.82)),
+              url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=1600') center/cover no-repeat;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 28px;
+}
+
+/* Glass Filter Card */
+.glass-card-filter {
+  background: rgba(255, 255, 255, 0.65) !important;
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.8) !important;
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+}
+
+/* Glass Inputs & Selects */
+.glass-input {
+  background: rgba(255, 255, 255, 0.7) !important;
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(220, 225, 235, 0.6) !important;
+  transition: all 0.3s ease;
+}
+
+.glass-input:focus {
+  background: rgba(255, 255, 255, 0.95) !important;
+  box-shadow: 0 0 15px rgba(255, 59, 0, 0.2);
+  border-color: #ff3b00 !important;
+}
+
+/* Glass Car Cards */
+.glass-car-card {
+  background: rgba(255, 255, 255, 0.7) !important;
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.8) !important;
+  border-radius: 24px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-car-card:hover {
+  transform: translateY(-8px);
+  background: rgba(255, 255, 255, 0.88) !important;
+  box-shadow: 0 20px 40px rgba(255, 59, 0, 0.12), 0 2px 10px rgba(0, 0, 0, 0.05);
+  border-color: rgba(255, 59, 0, 0.3) !important;
+}
+
+/* Glass Image Box inside Card */
+.glass-img-box {
+  background: linear-gradient(135deg, rgba(245, 247, 250, 0.8), rgba(235, 240, 245, 0.5));
+  border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+/* Glass Badge */
+.glass-badge {
+  background: rgba(255, 255, 255, 0.85) !important;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+}
+
+/* Glass Hover Button */
+.btn-glass-orange {
+  background: linear-gradient(135deg, #ff3b00, #ff5722);
+  color: #ffffff;
+  border: none;
+  box-shadow: 0 4px 15px rgba(255, 59, 0, 0.35);
+  transition: all 0.3s ease;
+}
+
+.btn-glass-orange:hover {
+  background: linear-gradient(135deg, #e03400, #ff3b00);
+  box-shadow: 0 6px 20px rgba(255, 59, 0, 0.5);
   transform: scale(1.02);
-}
-
-.hero-section {
-  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
-}
-
-.extra-small { font-size: 0.7rem; }
-
-.mt-n4 { margin-top: -3.5rem !important; }
-
-/* Remove Blue Rules */
-.form-control:focus, .form-select:focus {
-    box-shadow: none;
-    border-color: #10b981;
-}
-
-.filter-card {
-    margin-top: -55px;
-    z-index: 100;
-    position: relative;
-}
-
-.mt-n4 { margin-top: -3.5rem !important; }
-
-.modal-content {
-    background: #ffffff;
-}
-
-.input-group-text {
-    border-radius: 50px 0 0 50px;
-}
-
-/* Ensure Emerald Green theme remains */
-.text-success { color: #10b981 !important; }
-.btn-success { background-color: #10b981 !important; border: none; }
-.btn-success:hover { background-color: #059669 !important; }
-
-.filter-card { margin-top: -55px; z-index: 100; position: relative; }
-.mt-n4 { margin-top: -3.5rem !important; }
-
-.bg-dark { background: linear-gradient(135deg, #1f2937 0%, #111827 100%) !important; }
-
-.car-card:hover {
-  transform: translateY(-10px);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1) !important;
-  transition: 0.3s;
-}
-
-.book-btn { background-color: #10b981; border: none; }
-.book-btn:hover { background-color: #059669; }
-
-.form-control:focus {
-    border-color: #10b981 !important;
-    box-shadow: none !important;
-}
-
-.extra-small { font-size: 0.7rem; }
-
-.nav-hover:hover {
-  opacity: 1 !important;
-  color: #10b981 !important; /* Emerald Green */
-  transition: 0.3s ease;
+  color: #ffffff;
 }

@@ -1,0 +1,4 @@
+.hover-orange:hover {
+  color: #ff3b00 !important;
+  transition: all 0.2s ease;
+}

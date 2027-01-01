@@ -3,14 +3,16 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
 import { CarService } from '../../services/car';
-import { RouterModule } from '@angular/router';
+import { RouterLink, RouterModule } from '@angular/router';
 import { isPlatformBrowser } from '@angular/common';
 import { Router } from '@angular/router';
+import { FooterComponent } from '../footer/footer';
+import { NavbarComponent } from '../navbar/navbar';
 
 @Component({
   selector: 'app-customer-dashboard',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule],
+  imports: [CommonModule, FormsModule, RouterModule, RouterLink, NavbarComponent, FooterComponent],
   templateUrl: './customer-dashboard.html',
   styleUrls: ['./customer-dashboard.css']
 })
@@ -40,8 +42,10 @@ export class CustomerDashboardComponent implements OnInit {
       const savedName = localStorage.getItem('userName');
       this.userName = savedName ? savedName : 'Guest';
 
-      const savedEmail = localStorage.getItem('userEmail') || localStorage.getItem('email'); 
+      const savedEmail = localStorage.getItem('userEmail') || localStorage.getItem('email');
       this.loggedInUserEmail = savedEmail ? savedEmail : 'customer@gmail.com';
+
+      const savedUserId = localStorage.getItem('userId');
     }
   }
 

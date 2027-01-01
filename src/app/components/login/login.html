@@ -1,49 +1,82 @@
 <div class="container-fluid vh-100 p-0 overflow-hidden">
   <div class="row g-0 h-100 animate-all">
     
+    <!-- Left Section: Luxury Hero Image & Glass Overlay -->
     <div class="col-md-6 d-none d-md-block position-relative login-img-section">
-      <div class="overlay d-flex align-items-center justify-content-center">
-        <div class="text-center text-white p-5">
-          <h1 class="display-3 fw-bold mb-3">Drive Your Dreams</h1>
-          <p class="lead opacity-75">Experience the road like never before. Premium cars, affordable prices.</p>
+      <div class="overlay d-flex align-items-center justify-content-center p-5">
+        <div class="text-center text-white p-5 hero-glass-card rounded-5">
+          <div class="brand-badge d-inline-flex align-items-center justify-content-center rounded-circle mb-4 shadow-lg">
+            <i class="bi bi-car-front-fill display-5 text-white"></i>
+          </div>
+          <h1 class="display-4 fw-bold mb-3">Drive Your Dreams</h1>
+          <p class="lead text-white-50 fs-6">Experience the road like never before. Premium luxury cars at unbeatable prices.</p>
         </div>
       </div>
     </div>
 
-    <div class="col-md-6 d-flex align-items-center justify-content-center bg-white">
-      <div class="login-box w-75" style="max-width: 400px;">
-        <div class="text-center mb-5">
-          <h2 class="fw-bold text-dark">Account Login</h2>
-          <p class="text-muted">Enter your details to access your dashboard</p>
+    <!-- Right Section: Login Form -->
+    <div class="col-md-6 d-flex align-items-center justify-content-center bg-white p-4">
+      <div class="login-box w-100" style="max-width: 420px;">
+        
+        <!-- Header & Logo -->
+        <div class="text-center mb-4">
+          <h2 class="fw-bold text-dark m-0">NOVA<span style="color: #ff3b00;">RIDE</span></h2>
+          <p class="text-muted small mt-1">Enter your details to access your dashboard</p>
         </div>
 
-        <form (submit)="onLogin()">
-          <div class="mb-4">
-            <label class="form-label fw-bold small">Email Address</label>
-            <div class="input-group shadow-sm">
-              <span class="input-group-text bg-white border-end-0"><i class="bi bi-envelope text-success"></i></span>
-              <input type="email" class="form-control border-start-0 py-2" [(ngModel)]="email" name="email" placeholder="name@company.com" required>
+        <!-- Form -->
+        <form (ngSubmit)="onLogin()">
+          
+          <!-- Email Input -->
+          <div class="mb-3">
+            <label class="form-label fw-bold small text-secondary">Email Address</label>
+            <div class="input-group shadow-sm rounded-3 overflow-hidden">
+              <span class="input-group-text bg-light border-end-0 text-muted ps-3">
+                <i class="bi bi-envelope"></i>
+              </span>
+              <input type="email" 
+                     class="form-control border-start-0 py-2 bg-light custom-input" 
+                     [(ngModel)]="email" 
+                     name="email" 
+                     placeholder="name@company.com" 
+                     required>
             </div>
           </div>
 
+          <!-- Password Input -->
           <div class="mb-4">
-            <label class="form-label fw-bold small">Password</label>
-            <div class="input-group shadow-sm">
-              <span class="input-group-text bg-white border-end-0"><i class="bi bi-lock text-success"></i></span>
-              <input type="password" class="form-control border-start-0 py-2" [(ngModel)]="password" name="password" placeholder="••••••••" required>
+            <label class="form-label fw-bold small text-secondary">Password</label>
+            <div class="input-group shadow-sm rounded-3 overflow-hidden">
+              <span class="input-group-text bg-light border-end-0 text-muted ps-3">
+                <i class="bi bi-lock"></i>
+              </span>
+              <input type="password" 
+                     class="form-control border-start-0 py-2 bg-light custom-input" 
+                     [(ngModel)]="password" 
+                     name="password" 
+                     placeholder="••••••••" 
+                     required>
             </div>
           </div>
 
-          <button type="submit" class="btn btn-success w-100 py-2 fw-bold shadow-sm custom-btn">
-            Login
+          <!-- Login Button -->
+          <button type="submit" class="btn custom-btn text-white w-100 py-3 fw-bold shadow-sm rounded-pill d-flex align-items-center justify-content-center gap-2">
+            <i class="bi bi-box-arrow-in-right fs-5"></i> Sign In
           </button>
         </form>
 
-        <p class="text-danger text-center mt-3 small" *ngIf="errorMessage">{{ errorMessage }}</p>
+        <p class="text-danger text-center mt-3 small fw-semibold" *ngIf="errorMessage">{{ errorMessage }}</p>
 
-        <div class="mt-5 text-center">
-          <p class="small text-muted">Don't have an account? <a href="#" class="text-success fw-bold text-decoration-none">Sign up here</a></p>
+        <!-- Sign Up Router Link -->
+        <div class="mt-4 pt-3 text-center border-top">
+          <p class="small text-muted mb-0">
+            Don't have an account? 
+            <a routerLink="/register" class="fw-bold text-decoration-none ms-1" style="color: #ff3b00;">
+              Sign up here
+            </a>
+          </p>
         </div>
+
       </div>
     </div>
 

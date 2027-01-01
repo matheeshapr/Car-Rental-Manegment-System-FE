@@ -1,30 +1,83 @@
-<div class="container d-flex justify-content-center align-items-center min-vh-100">
-  <div class="card shadow-lg border-0 rounded-4 p-4" style="max-width: 500px; width: 100%;">
-    <div class="text-center mb-4">
-      <h2 class="fw-bold text-success">Create Account</h2>
-      <p class="text-muted">Join RentalPro today and find your ride.</p>
-    </div>
+<div class="container-fluid vh-100 p-0 overflow-hidden">
+  <div class="row g-0 h-100 animate-all">
     
-    <form #regForm="ngForm" (ngSubmit)="registerUser(regForm.value)">
-      <div class="mb-3">
-        <label class="form-label small fw-bold">Full Name</label>
-        <input type="text" name="fullName" ngModel class="form-control rounded-3" placeholder="Enter your Full Name" required>
+    <!-- Left Hero Image -->
+    <div class="col-md-6 d-none d-md-block position-relative register-img-section">
+      <div class="overlay d-flex align-items-center justify-content-center p-5">
+        <div class="text-center text-white p-5 hero-glass-card rounded-5">
+          <div class="brand-badge d-inline-flex align-items-center justify-content-center rounded-circle mb-4 shadow-lg">
+            <i class="bi bi-car-front-fill display-5 text-white"></i>
+          </div>
+          <h1 class="display-4 fw-bold mb-3">Start Your Journey</h1>
+          <p class="lead text-white-50 fs-6">Join NovaRide today and unlock seamless access to top-tier luxury vehicles.</p>
+        </div>
       </div>
-      <div class="mb-3">
-        <label class="form-label small fw-bold">Email Address</label>
-        <input type="email" name="email" ngModel class="form-control rounded-3" placeholder="name@example.com" required>
-      </div>
-      <div class="mb-3">
-        <label class="form-label small fw-bold">Password</label>
-        <input type="password" name="password" ngModel class="form-control rounded-3" placeholder="••••••••" required>
-      </div>
-      <button type="submit" class="btn btn-success w-100 py-2 fw-bold rounded-3 shadow-sm mt-3">
-        Sign Up
-      </button>
-    </form>
-    
-    <div class="text-center mt-4">
-      <span class="small text-muted">Already have an account? <a routerLink="/login" class="text-success fw-bold text-decoration-none">Login</a></span>
     </div>
+
+    <!-- Right Register Form -->
+    <div class="col-md-6 d-flex align-items-center justify-content-center bg-white p-4 overflow-y-auto">
+      <div class="register-box w-100" style="max-width: 420px;">
+        
+        <div class="text-center mb-4">
+          <h2 class="fw-bold text-dark m-0">NOVA<span style="color: #ff3b00;">RIDE</span></h2>
+          <p class="text-muted small mt-1">Create your account to start booking</p>
+        </div>
+
+        <form #regForm="ngForm" (ngSubmit)="registerUser(regForm)">
+          
+          <!-- Full Name -->
+          <div class="mb-3">
+            <label class="form-label fw-bold small text-secondary">Full Name</label>
+            <div class="input-group shadow-sm rounded-3 overflow-hidden">
+              <span class="input-group-text bg-light border-end-0 text-muted ps-3"><i class="bi bi-person"></i></span>
+              <input type="text" name="fullName" ngModel class="form-control border-start-0 py-2 bg-light custom-input" placeholder="e.g. Matheesha Perera" required>
+            </div>
+          </div>
+
+          <!-- Email Address -->
+          <div class="mb-3">
+            <label class="form-label fw-bold small text-secondary">Email Address</label>
+            <div class="input-group shadow-sm rounded-3 overflow-hidden">
+              <span class="input-group-text bg-light border-end-0 text-muted ps-3"><i class="bi bi-envelope"></i></span>
+              <input type="email" name="email" ngModel class="form-control border-start-0 py-2 bg-light custom-input" placeholder="name@example.com" required>
+            </div>
+          </div>
+
+          <!-- Password -->
+          <div class="mb-3">
+            <label class="form-label fw-bold small text-secondary">Password</label>
+            <div class="input-group shadow-sm rounded-3 overflow-hidden">
+              <span class="input-group-text bg-light border-end-0 text-muted ps-3"><i class="bi bi-lock"></i></span>
+              <input type="password" name="password" ngModel class="form-control border-start-0 py-2 bg-light custom-input" placeholder="At least 6 characters" required>
+            </div>
+          </div>
+
+          <!-- Confirm Password -->
+          <div class="mb-4">
+            <label class="form-label fw-bold small text-secondary">Confirm Password</label>
+            <div class="input-group shadow-sm rounded-3 overflow-hidden">
+              <span class="input-group-text bg-light border-end-0 text-muted ps-3"><i class="bi bi-shield-lock"></i></span>
+              <input type="password" name="confirmPassword" [(ngModel)]="confirmPassword" class="form-control border-start-0 py-2 bg-light custom-input" placeholder="Re-enter password" required>
+            </div>
+          </div>
+
+          <!-- Submit Button -->
+          <button type="submit" [disabled]="isLoading || !regForm.valid" class="btn custom-btn text-white w-100 py-3 fw-bold shadow-sm rounded-pill d-flex align-items-center justify-content-center gap-2">
+            <span *ngIf="isLoading" class="spinner-border spinner-border-sm me-2" role="status"></span>
+            <i *ngIf="!isLoading" class="bi bi-person-plus-fill fs-5"></i>
+            {{ isLoading ? 'Creating Account...' : 'Create Account' }}
+          </button>
+        </form>
+
+        <div class="mt-4 pt-3 text-center border-top">
+          <p class="small text-muted mb-0">
+            Already have an account? 
+            <a routerLink="/login" class="fw-bold text-decoration-none ms-1" style="color: #ff3b00;">Login here</a>
+          </p>
+        </div>
+
+      </div>
+    </div>
+
   </div>
 </div>

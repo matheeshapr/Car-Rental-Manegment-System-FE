@@ -1,0 +1,18 @@
+.active-link {
+  color: #ff3b00 !important;
+  font-weight: 700;
+}
+
+.btn-nova-orange {
+  background-color: #ff3b00;
+  color: #ffffff;
+  font-weight: 700;
+  border: none;
+  transition: all 0.3s ease;
+}
+
+.btn-nova-orange:hover {
+  background-color: #e03400;
+  color: #ffffff;
+  transform: translateY(-2px);
+}
