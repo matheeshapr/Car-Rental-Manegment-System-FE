@@ -1,171 +1,127 @@
-<div class="customer-container bg-light min-vh-100">
-  <nav class="navbar navbar-expand-lg navbar-dark bg-dark px-4 shadow-sm fixed-top">
-    <div class="container-fluid">
-      <a class="navbar-brand text-success fw-bold fs-4" href="#">
-        <i class="bi bi-car-front-fill me-2"></i>RentalPro
-      </a>
-      <div class="ms-auto d-flex align-items-center">
-        <a routerLink="/my-bookings" class="text-white text-decoration-none me-4 small fw-bold opacity-75 nav-hover">
-          <i class="bi bi-calendar-check me-1"></i> My Bookings
-        </a>
-        <span class="text-white me-3 d-none d-sm-inline small opacity-75">Welcome, {{userName}}!</span>
-        <button class="btn btn-danger btn-sm rounded-pill px-4 shadow-sm fw-bold border-0">Logout</button>
-      </div>
-    </div>
-  </nav>
+<app-navbar></app-navbar>
 
-  <div class="hero-section text-center py-5 mt-5 bg-white border-bottom shadow-sm">
-    <div class="container py-5 animate-fade-in">
-      <h1 class="fw-bold display-4 text-dark mt-2">Find Your Perfect Ride</h1>
-      <p class="lead text-muted mx-auto" style="max-width: 650px;">
-        Explore our premium fleet and book your dream car in seconds. Quality cars for your safety and comfort.
-      </p>
+<div class="glass-wrapper min-vh-100 pb-5 pt-5 mt-2">
+
+  <!-- 1. Dark Glass Hero Header Banner -->
+  <div class="container-fluid px-3 pt-3">
+    <div class="glass-hero text-center text-white py-5 shadow-lg">
+      <div class="container py-4">
+        <span class="badge bg-white text-dark px-3 py-2 rounded-pill fw-bold mb-3 shadow-sm opacity-90" style="color: #ff3b00 !important;">
+          Premium Fleet Selection
+        </span>
+        <h1 class="display-3 fw-extrabold text-white mb-2" style="font-weight: 800; letter-spacing: -1px;">
+          Find Your Perfect Ride
+        </h1>
+        <p class="fs-6 text-white-50 fw-medium">
+          <span class="text-white">Home</span> / <span style="color: #ff3b00;">Cars Fleet</span>
+        </p>
+      </div>
     </div>
   </div>
 
-  <div class="container mt-n4">
-    <div class="card border-0 shadow rounded-4 p-4 filter-card bg-white">
+  <!-- 2. Glass Search & Filter Bar Section -->
+  <div class="container my-4">
+    <div class="card glass-card-filter border-0 p-3 rounded-4">
       <div class="row g-3 align-items-center">
+        <!-- Search Input -->
         <div class="col-md-6">
           <div class="input-group">
-            <span class="input-group-text bg-light border-0 rounded-start-pill ps-4">
-              <i class="bi bi-search text-success"></i>
+            <span class="input-group-text glass-input border-0 ps-4 rounded-start-pill">
+              <i class="bi bi-search" style="color: #ff3b00;"></i>
             </span>
-            <input type="text" class="form-control border-0 bg-light rounded-pill-end py-2 ps-2"
-              placeholder="Search by brand or model..." (input)="onSearch($event)">
+            <input type="text" class="form-control glass-input border-0 py-2 rounded-end-pill"
+                   placeholder="Search by brand or model..." (input)="onSearch($event)">
           </div>
         </div>
+
+        <!-- Filter Select -->
         <div class="col-md-3">
-          <select class="form-select rounded-pill py-2 border-0 bg-light px-4 fw-bold text-secondary"
-            (change)="onPriceFilter($event)">
-            <option value="all">Any Price</option>
+          <select class="form-select glass-input border-0 py-2 rounded-pill fw-semibold text-secondary px-4"
+                  (change)="onPriceFilter($event)">
+            <option value="all">Any Price Range</option>
             <option value="low">Below Rs. 5,000</option>
             <option value="mid">Rs. 5,000 - 10,000</option>
             <option value="high">Above Rs. 10,000</option>
           </select>
         </div>
+
+        <!-- Reset Button -->
         <div class="col-md-3">
-          <button class="btn btn-outline-success rounded-pill w-100 py-2 fw-bold" (click)="resetFilters()">
-            <i class="bi bi-arrow-clockwise me-2"></i>Reset
+          <button class="btn btn-outline-dark rounded-pill w-100 py-2 fw-bold" (click)="resetFilters()" style="border-width: 2px;">
+            <i class="bi bi-arrow-clockwise me-1"></i> Reset Filters
           </button>
         </div>
       </div>
     </div>
   </div>
 
-  <div class="container py-5 mt-3">
+  <!-- 3. Glass Cars Grid -->
+  <div class="container my-5">
     <div class="row g-4">
       @for (car of filteredCars; track car.id) {
-      <div class="col-lg-4 col-md-6">
-        <div class="card h-100 border-0 shadow-sm car-card rounded-4 overflow-hidden position-relative">
-          <div class="img-wrapper position-relative">
-            <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?q=80&w=800" class="card-img-top"
-              alt="Car Image">
+        <div class="col-lg-4 col-md-6">
+          <div class="card glass-car-card h-100 p-3 position-relative">
             
-            <span class="badge position-absolute top-0 end-0 m-3 px-3 py-2 rounded-pill shadow-sm"
-              [ngClass]="{
-                'bg-success': car.status === 'AVAILABLE',
-                'bg-warning text-dark': car.status === 'PENDING',
-                'bg-danger': car.status === 'BOOKED' || car.status === 'APPROVED'
-              }">
-              <i class="bi" [ngClass]="car.status === 'AVAILABLE' ? 'bi-check-circle-fill' : 'bi-exclamation-circle-fill'"></i> 
-              {{ car.status === 'BOOKED' || car.status === 'APPROVED' ? 'BOOKED' : car.status }}
-            </span>
-          </div>
+            <!-- Car Image Area -->
+            <div class="glass-img-box text-center py-4 rounded-4 position-relative mb-3">
+              <img [src]="car.imageUrl || 'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?q=80&w=800'" 
+                   class="img-fluid" style="max-height: 160px; object-fit: contain;" alt="Car Image">
+              
+              <!-- Category Badge -->
+              <span class="badge glass-badge text-dark shadow-sm position-absolute top-0 start-0 m-3 px-3 py-2 rounded-pill fw-bold small">
+                {{ car.brand }}
+              </span>
+            </div>
 
-          <div class="card-body p-4">
-            <div class="d-flex justify-content-between align-items-start mb-3">
+            <!-- Car Details Header -->
+            <div class="d-flex justify-content-between align-items-center mb-2 px-1">
+              <h4 class="fw-bold m-0 text-dark">{{ car.brand }} {{ car.model }}</h4>
+            </div>
+
+            <!-- Specs Grid -->
+            <div class="row text-muted small my-3 px-1 g-2">
+              <div class="col-6">
+                <i class="bi bi-door-closed me-1" style="color: #ff3b00;"></i> Doors: <strong>4</strong>
+              </div>
+              <div class="col-6">
+                <i class="bi bi-people me-1" style="color: #ff3b00;"></i> Seats: <strong>{{ car.passengerCapacity || 5 }}</strong>
+              </div>
+              <div class="col-6">
+                <i class="bi bi-gear me-1" style="color: #ff3b00;"></i> Trans: <strong>Auto</strong>
+              </div>
+              <div class="col-6">
+                <i class="bi bi-fuel-pump me-1" style="color: #ff3b00;"></i> Fuel: <strong>Petrol</strong>
+              </div>
+            </div>
+
+            <hr class="text-muted opacity-25">
+
+            <!-- Price & Glass Action Button -->
+            <div class="d-flex justify-content-between align-items-center mt-auto pt-2 px-1">
               <div>
-                <h5 class="fw-bold m-0 text-dark">{{car.brand}}</h5>
-                <small class="text-muted text-uppercase fw-bold">{{car.model}}</small>
+                <span class="fs-4 fw-bold text-dark">Rs. {{ car.dailyRate }}</span>
+                <span class="text-muted small">/Day</span>
               </div>
-              <div class="text-end">
-                <span class="text-success fw-bold fs-5 d-block">Rs. {{car.dailyRate}}</span>
-                <small class="text-muted extra-small">/ per day</small>
-              </div>
+
+              @if (car.status === 'AVAILABLE') {
+                <a [routerLink]="['/car-details', car.id]" 
+                   class="btn btn-glass-orange rounded-pill px-3 py-2 text-decoration-none small fw-bold d-inline-flex align-items-center gap-2">
+                  <span>View Details</span>
+                  <div class="bg-white rounded-circle d-flex align-items-center justify-content-center shadow-sm" style="width: 24px; height: 24px;">
+                    <i class="bi bi-arrow-up-right text-dark fs-6"></i>
+                  </div>
+                </a>
+              } @else {
+                <span class="badge bg-secondary rounded-pill px-3 py-2">Not Available</span>
+              }
             </div>
 
-            @if (car.status === 'AVAILABLE') {
-                <button class="btn btn-success w-100 py-2 fw-bold shadow-sm book-btn rounded-3" data-bs-toggle="modal"
-                  data-bs-target="#bookingModal" (click)="openBookingModal(car)">
-                  Book This Car
-                </button>
-            }
-            
-            @else if (car.status === 'PENDING') {
-                <button class="btn btn-secondary w-100 py-2 fw-bold rounded-3" disabled>
-                  <span class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span>
-                  Pending Approval
-                </button>
-            }
-            
-            @else if (car.status === 'BOOKED' || car.status === 'APPROVED') {
-                <button class="btn btn-danger w-100 py-2 fw-bold rounded-3" disabled>
-                  Already Booked
-                </button>
-            }
-            </div>
+          </div>
         </div>
-      </div>
       }
     </div>
   </div>
 
-  <div class="modal fade" id="bookingModal" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-lg">
-      <div class="modal-content border-0 rounded-4 shadow-lg overflow-hidden">
-        <div class="modal-body p-0">
-          <div class="row g-0">
-            <div class="col-md-5 bg-dark p-4 d-flex flex-column justify-content-center align-items-center text-center text-white">
-              <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?q=80&w=800"
-                class="img-fluid rounded-3 mb-4 shadow-lg" style="max-height: 200px; object-fit: cover;">
-              <h3 class="fw-bold mb-1">{{selectedCar?.brand}}</h3>
-              <p class="text-success fw-bold text-uppercase small mb-4">{{selectedCar?.model}}</p>
-              <div class="w-100 px-3 small opacity-75">
-                <div class="d-flex justify-content-between mb-2 border-bottom border-secondary pb-1">
-                  <span><i class="bi bi-gear-fill me-2"></i> Transmission</span>
-                  <span class="fw-bold">Automatic</span>
-                </div>
-                <div class="d-flex justify-content-between mb-2 border-bottom border-secondary pb-1">
-                  <span><i class="bi bi-fuel-pump-fill me-2"></i> Fuel Type</span>
-                  <span class="fw-bold">Petrol</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="col-md-7 p-5 bg-white position-relative">
-              <button type="button" class="btn-close position-absolute top-0 end-0 m-4"
-                data-bs-dismiss="modal" id="closeBookingModal"></button> <h4 class="fw-bold text-dark mb-4">Reserve Vehicle</h4>
-              <div class="row g-3">
-                <div class="col-md-6">
-                  <label class="form-label small fw-bold text-secondary">Pick-up Date</label>
-                  <input type="date" class="form-control rounded-3 border-0 bg-light py-2" [(ngModel)]="pickupDate"
-                    (change)="calculateTotal()">
-                </div>
-                <div class="col-md-6">
-                  <label class="form-label small fw-bold text-secondary">Return Date</label>
-                  <input type="date" class="form-control rounded-3 border-0 bg-light py-2" [(ngModel)]="returnDate"
-                    (change)="calculateTotal()">
-                </div>
-              </div>
-              <div class="mt-4 p-4 rounded-4 bg-light">
-                <div class="d-flex justify-content-between mb-2 small text-muted">
-                  <span>Duration</span>
-                  <span class="fw-bold text-dark">{{totalDays}} Days</span>
-                </div>
-                <div class="d-flex justify-content-between align-items-center">
-                  <span class="fw-bold text-dark">Total Amount</span>
-                  <span class="text-success fw-bold fs-3">Rs. {{totalPrice}}</span>
-                </div>
-              </div>
-              <button class="btn btn-success w-100 py-3 rounded-3 fw-bold shadow-sm mt-4" [disabled]="totalPrice <= 0"
-                (click)="confirmBooking()">
-                Confirm Reservation
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
 </div>
+
+<app-footer></app-footer>
