@@ -10,7 +10,7 @@ export class AuthService {
 
   constructor(private http: HttpClient) { }
 
-  login(credentials: any): Observable<any> {
-    return this.http.post(`${this.baseUrl}/login`, credentials, { responseType: 'text' });
-  }
+ login(credentials: any): Observable<any> {
+  return this.http.post('http://localhost:8080/auth/login', credentials, { responseType: 'text' });
+}
 }
