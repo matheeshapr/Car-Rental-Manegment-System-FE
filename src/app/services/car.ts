@@ -8,9 +8,13 @@ import { Observable } from 'rxjs';
 export class CarService {
   private baseUrl = 'http://localhost:8080/car';
 
-  constructor(private http: HttpClient) { }
+  constructor(private http: HttpClient) {}
 
-  getAllCars(): Observable<any[]> {
-    return this.http.get<any[]>(`${this.baseUrl}/get-all`);
+  getAllCars(): Observable<any> {
+    return this.http.get(`${this.baseUrl}/get-all`);
+  }
+
+  getCarById(id: number): Observable<any> {
+    return this.http.get(`${this.baseUrl}/${id}`);
   }
 }
