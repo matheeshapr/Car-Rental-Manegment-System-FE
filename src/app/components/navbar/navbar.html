@@ -1,0 +1,47 @@
+<nav class="navbar navbar-expand-lg navbar-light bg-white px-4 py-3 shadow-sm fixed-top">
+  <div class="container-fluid">
+    <!-- Brand Logo -->
+    <a class="navbar-brand fw-bold fs-3 text-dark d-flex align-items-center" routerLink="/customer-dashboard">
+      <span class="me-1" style="color: #ff3b00 !important;">NOVA</span>RIDE
+    </a>
+
+    <!-- Mobile Toggle Button -->
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Nav Links -->
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav mx-auto mb-2 mb-lg-0 fw-semibold">
+        <li class="nav-item">
+          <a class="nav-link px-3" routerLink="/customer-dashboard" routerLinkActive="active-link">Cars Fleet</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link px-3" routerLink="/my-bookings" routerLinkActive="active-link">My Bookings</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link px-3" routerLink="/services" routerLinkActive="active-link">Services</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link px-3" routerLink="/about-us" routerLinkActive="active-link">About Us</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link px-3" routerLink="/contact-us" routerLinkActive="active-link">Contact Us</a>
+        </li>
+      </ul>
+
+      <!-- User Actions -->
+      <div class="d-flex align-items-center gap-3">
+        <a routerLink="/profile" class="text-dark text-decoration-none fw-semibold small px-3 py-2 rounded-pill bg-light d-flex align-items-center">
+          <i class="bi bi-person-circle fs-6 me-2" style="color: #ff3b00;"></i>
+          <span>{{ userName }}</span>
+        </a>
+
+        <a routerLink="/customer-dashboard" class="btn btn-nova-orange rounded-pill px-4 py-2 d-none d-md-flex align-items-center gap-2">
+          <span>Book A Rental</span>
+          <i class="bi bi-arrow-up-right"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+</nav>
