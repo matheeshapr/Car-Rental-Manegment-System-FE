@@ -1,86 +1,251 @@
-<div class="booking-history-container bg-light min-vh-100 pt-5">
-  <div class="container mt-5">
+<app-navbar></app-navbar>
 
-    <div class="d-flex justify-content-between align-items-center mb-4">
-      <div>
-        <h2 class="fw-bold text-dark mb-1">My Booking History</h2>
-        <p class="text-muted small">View and manage all your vehicle reservations in one place.</p>
-      </div>
-      <button class="btn btn-dark rounded-pill px-4" routerLink="/customer-dashboard">
-        <i class="bi bi-plus-lg me-2"></i>New Booking
-      </button>
-    </div>
+<div class="glass-wrapper min-vh-100 pb-5 pt-5 mt-2">
 
-    <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
-      <div class="table-responsive">
-        <table class="table table-hover align-middle mb-0">
-          <thead class="bg-light">
-            <tr>
-              <th class="ps-4">Booking ID</th>
-              <th>Vehicle</th>
-              <th>Dates</th>
-              <th>Total Price</th>
-              <th>Status</th>
-              <th class="text-center">Action</th>
-            </tr>
-          </thead>
-          <tbody>
-            @for (booking of myBookings; track booking.id) {
-            <tr>
-              <td class="ps-4 fw-bold text-success">#{{ booking.id }}</td>
-              <td>{{ booking.car?.brand }} {{ booking.car?.model }}</td>
-              <td>{{ booking.pickupDate | date:'mediumDate' }} to {{ booking.returnDate | date:'mediumDate' }}</td>
-              <td class="fw-bold">Rs. {{ booking.totalAmount | number }}</td>
-              <td>
-              <td>
-               <span class="badge rounded-pill px-3 py-2 fw-semibold" [ngClass]="{
-        'bg-success-light text-success': booking.status === 'PAID',
-        'bg-dark text-white': booking.status === 'COMPLETED',
-        'bg-info-light text-info': booking.status === 'APPROVED',
-        'bg-warning-light text-warning': booking.status === 'PENDING',
-        'bg-danger-light text-danger': booking.status === 'CANCELLED' || booking.status === 'CANCELED'
-    }">
-    {{ booking.status }}
-  </span>
-
-                @if ((booking.status === 'CANCELLED' || booking.status === 'CANCELED') && booking.rejectReason) {
-                <div class="text-danger extra-small fw-bold mt-1" style="max-width: 200px;">
-                  <i class="bi bi-exclamation-triangle-fill me-1"></i> Reason: {{ booking.rejectReason }} Please select
-                  another vehicle.
-                </div>
-                }
-              </td>
-              <td class="text-center">
-                @if (booking.status === 'APPROVED') {
-                <button class="btn btn-warning btn-sm rounded-pill px-4 fw-bold shadow-sm text-dark"
-                  (click)="payForBooking(booking)">
-                  <i class="bi bi-credit-card me-1"></i> Pay Now
-                </button>
-                }
-
-                @else if (booking.status === 'PAID') {
-                <span class="text-success small fw-bold">
-                  <i class="bi bi-patch-check-fill me-1"></i> Payment Done
-                </span>
-                }
-
-                @else {
-                <span class="text-muted small italic">No Actions</span>
-                }
-              </td>
-            </tr>
-            }
-          </tbody>
-        </table>
-
-        @if (myBookings.length === 0) {
-        <div class="text-center py-5">
-          <i class="bi bi-calendar-x display-1 text-muted opacity-25"></i>
-          <h4 class="fw-bold text-secondary mt-3">No Bookings Found</h4>
-          <p class="text-muted">You haven't made any reservations yet.</p>
-        </div>
-        }
+  <!-- Header Banner -->
+  <div class="container-fluid px-3 pt-3">
+    <div class="glass-hero text-center text-white py-5 shadow-lg"
+      style="background: linear-gradient(135deg, rgba(11, 15, 28, 0.9), rgba(21, 27, 40, 0.85)), url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=1600') center/cover; border-radius: 28px;">
+      <div class="container py-3">
+        <h1 class="display-4 fw-extrabold text-white mb-2" style="font-weight: 800;">My Reservations</h1>
+        <p class="fs-6 text-white-50 fw-medium">
+          <a routerLink="/customer-dashboard" class="text-white text-decoration-none">Home</a> /
+          <span style="color: #ff3b00;">My Bookings</span>
+        </p>
       </div>
     </div>
   </div>
+
+  <div class="container my-5">
+
+    <!-- Loading State -->
+    <div *ngIf="isLoading" class="text-center py-5">
+      <div class="spinner-border text-danger" role="status"
+        style="color: #ff3b00 !important; width: 3rem; height: 3rem;"></div>
+      <p class="text-muted mt-3 fw-bold">Loading your reservations...</p>
+    </div>
+
+    <!-- Empty State -->
+    <div *ngIf="!isLoading && myBookings.length === 0"
+      class="card border-0 shadow-sm p-5 text-center rounded-5 bg-white">
+      <i class="bi bi-calendar-x text-muted display-1 mb-3"></i>
+      <h3 class="fw-bold text-dark">No Bookings Found</h3>
+      <p class="text-muted">You haven't placed any car rental reservations yet.</p>
+      <div class="mt-2">
+        <a routerLink="/customer-dashboard" class="btn btn-danger rounded-pill px-4 py-2 fw-bold"
+          style="background-color: #ff3b00; border: none;">
+          Explore Cars Fleet
+        </a>
+      </div>
+    </div>
+
+    <!-- Bookings Cards Grid -->
+    <div *ngIf="!isLoading && myBookings.length > 0" class="row g-4">
+      <div class="col-12" *ngFor="let booking of myBookings">
+        <div class="card border-0 shadow-sm rounded-4 p-4 bg-white">
+          <div class="row align-items-center g-3">
+
+            <!-- Vehicle Info -->
+            <div class="col-md-4 d-flex align-items-center gap-3">
+              <div class="p-3 bg-light rounded-4 text-center"
+                style="width: 80px; height: 80px; display: flex; align-items: center; justify-content: center;">
+                <i class="bi bi-car-front-fill fs-1" style="color: #ff3b00;"></i>
+              </div>
+              <div>
+                <h5 class="fw-bold m-0 text-dark">{{ booking.car?.brand || 'Rental Vehicle' }} {{ booking.car?.model }}
+                </h5>
+                <span class="text-muted small">Booking ID: #{{ booking.id }}</span>
+              </div>
+            </div>
+
+            <!-- Rental Period -->
+            <div class="col-md-3">
+              <div class="small text-muted">Rental Period</div>
+              <div class="fw-bold text-dark">
+                <i class="bi bi-calendar-event me-1 text-danger"></i> {{ booking.pickupDate }}
+                <span class="text-muted mx-1">to</span>
+                {{ booking.returnDate }}
+              </div>
+            </div>
+
+            <!-- Total Cost -->
+            <div class="col-md-2">
+              <div class="small text-muted">Total Amount</div>
+              <div class="fs-5 fw-bold" style="color: #ff3b00;">Rs. {{ booking.totalAmount | number }}</div>
+            </div>
+
+            <!-- Status & Single Action Button -->
+            <!-- Status & Action Buttons Column -->
+            <div class="col-md-3 text-md-end">
+
+              <!-- 1. PENDING -->
+              <span *ngIf="booking.status === 'PENDING'"
+                class="badge bg-warning text-dark rounded-pill px-3 py-2 mb-2 d-inline-block">
+                <i class="bi bi-clock-history me-1"></i> PENDING
+              </span>
+
+              <!-- 2. APPROVED -->
+              <span *ngIf="booking.status === 'APPROVED'"
+                class="badge bg-info text-white rounded-pill px-3 py-2 mb-2 d-inline-block">
+                <i class="bi bi-check-circle me-1"></i> Approved - Please Pay
+              </span>
+
+              <!-- 3. PAID / COMPLETED -->
+              <span *ngIf="booking.status === 'PAID' || booking.status === 'COMPLETED'"
+                class="badge bg-success rounded-pill px-3 py-2 mb-2 d-inline-block">
+                <i class="bi bi-shield-check me-1"></i> {{ booking.status }}
+              </span>
+
+              <!-- 4. CANCELLED / REJECTED (Reason එක සමඟ) -->
+              <div *ngIf="booking.status === 'CANCELLED' || booking.status === 'CANCELED'">
+                <span class="badge bg-danger rounded-pill px-3 py-2 mb-1 d-inline-block">
+                  <i class="bi bi-x-circle me-1"></i> CANCELLED
+                </span>
+
+                <!-- 🎯 Admin ඇතුළත් කළ Reject Reason එක මෙතැනින් පෙනෙයි -->
+                <div *ngIf="booking.rejectReason || booking.reason"
+                  class="text-danger extra-small fw-semibold mt-1 bg-danger-subtle p-2 rounded-3 border border-danger-subtle">
+                  <i class="bi bi-exclamation-triangle-fill me-1"></i>
+                  <span>Reason: {{ booking.rejectReason || booking.reason }}</span>
+                </div>
+              </div>
+
+              <!-- Action Buttons -->
+              <div class="d-flex gap-2 justify-content-md-end mt-2">
+
+                <!-- 💳 Pay Now Button (APPROVED State) -->
+                <button *ngIf="booking.status === 'APPROVED'"
+                  class="btn btn-success btn-sm rounded-pill px-3 fw-bold d-inline-flex align-items-center gap-1 shadow-sm"
+                  data-bs-toggle="modal" data-bs-target="#paymentModal" (click)="openPaymentModal(booking)">
+                  <i class="bi bi-credit-card-fill"></i> Pay Now
+                </button>
+
+                <!-- 📄 Download Receipt PDF (PAID/COMPLETED State) -->
+                <button *ngIf="booking.status === 'PAID' || booking.status === 'COMPLETED'"
+                  class="btn btn-outline-dark btn-sm rounded-pill px-3 fw-bold d-inline-flex align-items-center gap-1 shadow-sm"
+                  (click)="generateReceipt(booking)">
+                  <i class="bi bi-file-earmark-pdf-fill text-danger fs-6"></i> Receipt PDF
+                </button>
+
+                <!-- Cancel Button (PENDING State Only) -->
+                <button *ngIf="booking.status === 'PENDING'" class="btn btn-outline-danger btn-sm rounded-pill px-3"
+                  (click)="onCancel(booking.id)">
+                  Cancel
+                </button>
+
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
 </div>
+
+<!-- 💳 ONLINE PAYMENT GATEWAY MODAL -->
+<div class="modal fade" id="paymentModal" tabindex="-1" aria-labelledby="paymentModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered custom-payment-modal">
+    <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
+
+      <!-- Modal Header -->
+      <div class="modal-header border-0 text-white px-3 py-3" style="background: #0b0f1c;">
+        <div>
+          <h6 class="modal-title fw-bold m-0 d-flex align-items-center gap-2">
+            <i class="bi bi-shield-lock-fill" style="color: #ff3b00;"></i>Secure Payment
+          </h6>
+          <p class="text-white-50 extra-small mb-0">NovaRide Encrypted Checkout</p>
+        </div>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"
+          id="closePaymentModal"></button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="modal-body p-3 bg-light" *ngIf="selectedBooking">
+
+        <div class="card border-0 shadow-sm p-2 px-3 rounded-3 bg-white mb-3">
+          <div class="d-flex justify-content-between align-items-center extra-small mb-1">
+            <span class="text-muted">Ref: <b>#{{ selectedBooking.id }}</b></span>
+            <span class="fw-bold text-dark">{{ selectedBooking.car?.brand }} {{ selectedBooking.car?.model }}</span>
+          </div>
+          <div class="d-flex justify-content-between align-items-center pt-1 border-top">
+            <span class="small fw-bold text-dark">Total Amount</span>
+            <span class="fs-5 fw-extrabold" style="color: #ff3b00;">Rs. {{ selectedBooking.totalAmount | number
+              }}</span>
+          </div>
+        </div>
+
+        <div class="credit-card-preview p-3 rounded-3 mb-3 text-white shadow-sm">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <span class="fw-bold extra-small tracking-wide">NovaRide Express</span>
+            <i class="bi bi-credit-card-2-front-fill fs-5 opacity-75"></i>
+          </div>
+          <div class="small font-monospace mb-2 tracking-widest fw-bold">
+            {{ cardDetails.cardNumber || '•••• •••• •••• ••••' }}
+          </div>
+          <div class="d-flex justify-content-between extra-small opacity-75">
+            <div>
+              <div class="micro-text">CARD HOLDER</div>
+              <div class="fw-semibold text-uppercase">{{ cardDetails.cardHolder || 'YOUR NAME' }}</div>
+            </div>
+            <div>
+              <div class="micro-text">EXPIRES</div>
+              <div class="fw-semibold">{{ cardDetails.expiryDate || 'MM/YY' }}</div>
+            </div>
+          </div>
+        </div>
+
+        <form (ngSubmit)="processPayment()">
+          <div class="mb-2">
+            <label class="form-label micro-text fw-bold text-secondary mb-1">Card Holder Name</label>
+            <input type="text" class="form-control form-control-sm rounded-2" placeholder="e.g. Matheesha Perera"
+              [(ngModel)]="cardDetails.cardHolder" name="cardHolder" required>
+          </div>
+
+          <div class="mb-2">
+            <label class="form-label micro-text fw-bold text-secondary mb-1">Card Number</label>
+            <div class="input-group input-group-sm">
+              <span class="input-group-text bg-white border-end-0 rounded-start-2"><i
+                  class="bi bi-credit-card text-muted"></i></span>
+              <input type="text" class="form-control form-control-sm border-start-0 rounded-end-2"
+                placeholder="4532 1234 5678 9012" maxlength="19" [(ngModel)]="cardDetails.cardNumber" name="cardNumber"
+                required>
+            </div>
+          </div>
+
+          <div class="row g-2 mb-3">
+            <div class="col-6">
+              <label class="form-label micro-text fw-bold text-secondary mb-1">Expiry Date</label>
+              <input type="text" class="form-control form-control-sm rounded-2" placeholder="MM/YY" maxlength="5"
+                [(ngModel)]="cardDetails.expiryDate" name="expiryDate" required>
+            </div>
+            <div class="col-6">
+              <label class="form-label micro-text fw-bold text-secondary mb-1">CVV / CVC</label>
+              <input type="password" class="form-control form-control-sm rounded-2" placeholder="123" maxlength="3"
+                [(ngModel)]="cardDetails.cvv" name="cvv" required>
+            </div>
+          </div>
+
+          <button type="submit"
+            class="btn text-white w-100 rounded-pill py-2 fw-bold shadow-sm d-flex align-items-center justify-content-center gap-2 small"
+            style="background-color: #ff3b00; border: none;" [disabled]="isPaying">
+            <i class="bi bi-shield-check"></i> Pay Rs. {{ selectedBooking.totalAmount | number }}
+          </button>
+        </form>
+
+      </div>
+
+      <div class="modal-footer border-0 bg-white justify-content-center py-2">
+        <span class="micro-text text-muted d-flex align-items-center gap-1">
+          <i class="bi bi-lock-fill text-success"></i> 256-Bit SSL Encrypted
+        </span>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<app-footer></app-footer>

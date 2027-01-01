@@ -23,3 +23,60 @@
 }
 
 .italic { font-style: italic; }
+
+/* Visual Credit Card Preview Container */
+.credit-card-preview {
+  background: linear-gradient(135deg, #0b0f1c 0%, #1f293d 100%);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 8px 20px rgba(11, 15, 28, 0.25);
+}
+
+.tracking-wide {
+  letter-spacing: 1px;
+}
+
+.tracking-widest {
+  letter-spacing: 2px;
+}
+
+.extra-small {
+  font-size: 0.7rem;
+}
+
+.form-control:focus {
+  border-color: #ff3b00;
+  box-shadow: 0 0 0 0.25rem rgba(255, 59, 0, 0.15);
+}
+
+/* 🎯 Compact Payment Modal Styles */
+.custom-payment-modal {
+  max-width: 380px !important;
+  margin: auto;
+}
+
+.credit-card-preview {
+  background: linear-gradient(135deg, #0b0f1c 0%, #1f293d 100%);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 6px 16px rgba(11, 15, 28, 0.2);
+}
+
+.tracking-wide {
+  letter-spacing: 0.5px;
+}
+
+.tracking-widest {
+  letter-spacing: 1.5px;
+}
+
+.extra-small {
+  font-size: 0.75rem;
+}
+
+.micro-text {
+  font-size: 0.68rem;
+}
+
+.form-control-sm:focus {
+  border-color: #ff3b00;
+  box-shadow: 0 0 0 0.2rem rgba(255, 59, 0, 0.15);
+}
