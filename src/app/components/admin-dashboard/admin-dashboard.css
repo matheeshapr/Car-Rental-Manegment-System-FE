@@ -1,3 +1,88 @@
+:root {
+  --nova-orange: #ff3b00;
+  --nova-dark: #0b0f1c;
+  --nova-dark-card: #151b28;
+}
+
+.admin-wrapper {
+  background-color: #f4f6f9;
+  min-height: 100vh;
+}
+
+/* 🌙 Deep Dark Left Sidebar Base */
+.admin-sidebar {
+  width: 260px;
+  background: #090d16 !important; /* Deep Premium Dark */
+  min-height: 100vh;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  border-right: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow: 5px 0 25px rgba(0, 0, 0, 0.4);
+}
+
+/* Sidebar Brand / Logo Area */
+.admin-sidebar-brand {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Option Menu Links */
+.sidebar-link {
+  color: #94a3b8 !important; /* Soft Muted Text */
+  text-decoration: none;
+  padding: 12px 18px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 600;
+  font-size: 0.92rem;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Hover State */
+.sidebar-link:hover {
+  color: #ffffff !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  transform: translateX(4px);
+}
+
+.sidebar-link:hover i {
+  color: #ff3b00 !important;
+}
+
+/* Active Selected Tab Highlight */
+.active-sidebar-link {
+  color: #ffffff !important;
+  background: linear-gradient(135deg, #ff3b00, #d03000) !important;
+  box-shadow: 0 4px 18px rgba(255, 59, 0, 0.4) !important;
+}
+
+.active-sidebar-link i {
+  color: #ffffff !important;
+}
+
+/* Bottom Logout / Customer View Line */
+.sidebar-bottom-border {
+  border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+/* Main Content Area */
+.admin-main-content {
+  margin-left: 260px;
+  padding: 30px;
+  min-height: 100vh;
+}
+
+/* Header Glassmorphism */
+.admin-header-glass {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 20px;
+}
+
 #sidebar-wrapper {
     min-height: 100vh;
     width: 280px;
@@ -131,3 +216,16 @@
 .rounded-pill {
     border-radius: 50px !important;
 }
+
+.btn-orange {
+    background-color: #f97316; /* Orange Color */
+    border: none;
+}
+.btn-orange:hover {
+    background-color: #ea580c;
+}
+.bg-info-light {
+    background-color: #e0f2fe;
+    color: #0369a1 !important;
+}
+

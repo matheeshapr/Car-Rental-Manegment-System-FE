@@ -8,7 +8,6 @@
         <a routerLink="/my-bookings" class="text-white text-decoration-none me-4 small fw-bold opacity-75 nav-hover">
           <i class="bi bi-calendar-check me-1"></i> My Bookings
         </a>
-
         <span class="text-white me-3 d-none d-sm-inline small opacity-75">Welcome, {{userName}}!</span>
         <button class="btn btn-danger btn-sm rounded-pill px-4 shadow-sm fw-bold border-0">Logout</button>
       </div>
@@ -62,9 +61,15 @@
           <div class="img-wrapper position-relative">
             <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?q=80&w=800" class="card-img-top"
               alt="Car Image">
+            
             <span class="badge position-absolute top-0 end-0 m-3 px-3 py-2 rounded-pill shadow-sm"
-              [ngClass]="car.status === 'AVAILABLE' ? 'bg-success' : 'bg-warning text-dark'">
-              <i class="bi bi-check-circle-fill me-1"></i> {{ car.status }}
+              [ngClass]="{
+                'bg-success': car.status === 'AVAILABLE',
+                'bg-warning text-dark': car.status === 'PENDING',
+                'bg-danger': car.status === 'BOOKED' || car.status === 'APPROVED'
+              }">
+              <i class="bi" [ngClass]="car.status === 'AVAILABLE' ? 'bi-check-circle-fill' : 'bi-exclamation-circle-fill'"></i> 
+              {{ car.status === 'BOOKED' || car.status === 'APPROVED' ? 'BOOKED' : car.status }}
             </span>
           </div>
 
@@ -80,11 +85,26 @@
               </div>
             </div>
 
-            <button class="btn btn-success w-100 py-2 fw-bold shadow-sm book-btn rounded-3" data-bs-toggle="modal"
-              data-bs-target="#bookingModal" (click)="openBookingModal(car)">
-              Book This Car
-            </button>
-          </div>
+            @if (car.status === 'AVAILABLE') {
+                <button class="btn btn-success w-100 py-2 fw-bold shadow-sm book-btn rounded-3" data-bs-toggle="modal"
+                  data-bs-target="#bookingModal" (click)="openBookingModal(car)">
+                  Book This Car
+                </button>
+            }
+            
+            @else if (car.status === 'PENDING') {
+                <button class="btn btn-secondary w-100 py-2 fw-bold rounded-3" disabled>
+                  <span class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span>
+                  Pending Approval
+                </button>
+            }
+            
+            @else if (car.status === 'BOOKED' || car.status === 'APPROVED') {
+                <button class="btn btn-danger w-100 py-2 fw-bold rounded-3" disabled>
+                  Already Booked
+                </button>
+            }
+            </div>
         </div>
       </div>
       }
@@ -96,14 +116,11 @@
       <div class="modal-content border-0 rounded-4 shadow-lg overflow-hidden">
         <div class="modal-body p-0">
           <div class="row g-0">
-
-            <div
-              class="col-md-5 bg-dark p-4 d-flex flex-column justify-content-center align-items-center text-center text-white">
+            <div class="col-md-5 bg-dark p-4 d-flex flex-column justify-content-center align-items-center text-center text-white">
               <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?q=80&w=800"
                 class="img-fluid rounded-3 mb-4 shadow-lg" style="max-height: 200px; object-fit: cover;">
               <h3 class="fw-bold mb-1">{{selectedCar?.brand}}</h3>
               <p class="text-success fw-bold text-uppercase small mb-4">{{selectedCar?.model}}</p>
-
               <div class="w-100 px-3 small opacity-75">
                 <div class="d-flex justify-content-between mb-2 border-bottom border-secondary pb-1">
                   <span><i class="bi bi-gear-fill me-2"></i> Transmission</span>
@@ -118,9 +135,7 @@
 
             <div class="col-md-7 p-5 bg-white position-relative">
               <button type="button" class="btn-close position-absolute top-0 end-0 m-4"
-                data-bs-dismiss="modal"></button>
-              <h4 class="fw-bold text-dark mb-4">Reserve Vehicle</h4>
-
+                data-bs-dismiss="modal" id="closeBookingModal"></button> <h4 class="fw-bold text-dark mb-4">Reserve Vehicle</h4>
               <div class="row g-3">
                 <div class="col-md-6">
                   <label class="form-label small fw-bold text-secondary">Pick-up Date</label>
@@ -133,7 +148,6 @@
                     (change)="calculateTotal()">
                 </div>
               </div>
-
               <div class="mt-4 p-4 rounded-4 bg-light">
                 <div class="d-flex justify-content-between mb-2 small text-muted">
                   <span>Duration</span>
@@ -144,13 +158,11 @@
                   <span class="text-success fw-bold fs-3">Rs. {{totalPrice}}</span>
                 </div>
               </div>
-
               <button class="btn btn-success w-100 py-3 rounded-3 fw-bold shadow-sm mt-4" [disabled]="totalPrice <= 0"
-                (click)="confirmBooking()" data-bs-dismiss="modal">
+                (click)="confirmBooking()">
                 Confirm Reservation
               </button>
             </div>
-
           </div>
         </div>
       </div>

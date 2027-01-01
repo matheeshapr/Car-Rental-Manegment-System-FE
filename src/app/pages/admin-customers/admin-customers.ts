@@ -22,24 +22,24 @@ export class AdminCustomers implements OnInit {
   }
 
   loadCustomersFromBookings() {
-    this.http.get<any[]>('http://localhost:8080/bookings/all').subscribe({
-      next: (bookings) => {
-        const uniqueCustomersMap = new Map();
-        
-        bookings.forEach(booking => {
-          if (booking.customerName) {
-            uniqueCustomersMap.set(booking.customerName, {
-              name: booking.customerName,
-              email: booking.customerEmail ? booking.customerEmail : 'N/A',
-              lastBookingId: booking.id
-            });
-          }
-        });
-        
-        this.customers = Array.from(uniqueCustomersMap.values());
-        this.cdr.detectChanges();
-      },
-      error: (err) => console.error("Error loading customers:", err)
-    });
-  }
+  this.http.get<any[]>('http://localhost:8080/bookings/all').subscribe({
+    next: (bookings) => {
+      const uniqueCustomersMap = new Map();
+      
+      bookings.forEach(booking => {
+        if (booking.customerEmail) {
+          uniqueCustomersMap.set(booking.customerEmail, {
+            name: booking.customerName ? booking.customerName : 'Unknown',
+            email: booking.customerEmail,
+            lastBookingId: booking.id
+          });
+        }
+      });
+      
+      this.customers = Array.from(uniqueCustomersMap.values());
+      this.cdr.detectChanges();
+    },
+    error: (err) => console.error("Error loading customers:", err)
+  });
+}
 }

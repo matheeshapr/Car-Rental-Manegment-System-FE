@@ -24,6 +24,7 @@ export class CustomerDashboardComponent implements OnInit {
   totalDays: number = 0;
   totalPrice: number = 0;
   userName: string = '';
+  loggedInUserEmail: string = '';
 
   constructor(
     @Inject(PLATFORM_ID) private platformId: Object,
@@ -35,12 +36,15 @@ export class CustomerDashboardComponent implements OnInit {
 
   ngOnInit(): void {
     this.loadCars();
-
     if (isPlatformBrowser(this.platformId)) {
       const savedName = localStorage.getItem('userName');
       this.userName = savedName ? savedName : 'Guest';
+
+      const savedEmail = localStorage.getItem('userEmail') || localStorage.getItem('email'); 
+      this.loggedInUserEmail = savedEmail ? savedEmail : 'customer@gmail.com';
     }
   }
+
   loadCars() {
     this.carService.getAllCars().subscribe({
       next: (data) => {
@@ -91,30 +95,45 @@ export class CustomerDashboardComponent implements OnInit {
   }
 
   confirmBooking() {
-  const payload = {
-    car: { id: this.selectedCar.id },
-    pickupDate: this.pickupDate, 
-    returnDate: this.returnDate,
-    totalAmount: this.totalPrice,
-    customerName: this.userName,
-    customerEmail: 'matheesha@pivotcode.com',
-    status: 'PENDING'
-  };
 
-  console.log("Sending Booking Payload: ", payload);
+    const payload = {
+      car: { id: this.selectedCar.id },
+      pickupDate: this.pickupDate,
+      returnDate: this.returnDate,
+      totalAmount: this.totalPrice,
+      customerName: this.userName,
+      customerEmail: this.loggedInUserEmail,
+      status: 'PENDING'
+    };
 
-  this.http.post('http://localhost:8080/bookings/add', payload, { responseType: 'text' }).subscribe({
-    next: (res) => {
-      alert("Booking Successful!");
-      
-      document.getElementById('closeBookingModal')?.click(); 
-      
-      this.router.navigate(['/my-bookings']);
-    },
-    error: (err) => {
-      console.error("Booking Error Detail: ", err);
-      alert("Booking Failed! Check console log.");
-    }
-  });
-}
+    console.log("Sending Booking Payload: ", payload);
+
+    this.http.post('http://localhost:8080/bookings/add', payload, { responseType: 'text' }).subscribe({
+      next: (res) => {
+        alert("Booking Successful!");
+        document.getElementById('closeBookingModal')?.click();
+        this.router.navigate(['/my-bookings']);
+      },
+      error: (err) => {
+        console.error("Booking Error Detail: ", err);
+        alert("Booking Failed! Check console log.");
+      }
+    });
+  }
+
+  bookCar(car: any) {
+    car.status = 'PENDING';
+    const bookingData = {
+      carId: car.id,
+    };
+    this.http.post('http://localhost:8080/bookings/create', bookingData).subscribe({
+      next: (res) => {
+        alert("Booking request sent! Waiting for Admin approval.");
+      },
+      error: (err) => {
+        alert("Booking failed! Try again.");
+        car.status = 'AVAILABLE';
+      }
+    });
+  }
 }

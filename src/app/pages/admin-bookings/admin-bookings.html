@@ -24,7 +24,8 @@
                         <small class="text-muted extra-small">{{booking.customerEmail}}</small>
                     </td>
                     <td>
-                        <div class="fw-semibold text-dark" *ngIf="booking.car">{{booking.car.brand}} {{booking.car.model}}</div>
+                        <div class="fw-semibold text-dark" *ngIf="booking.car">{{booking.car.brand}}
+                            {{booking.car.model}}</div>
                         <small class="text-muted">Car ID: #{{booking.car?.id}}</small>
                     </td>
                     <td>
@@ -33,25 +34,53 @@
                     </td>
                     <td><span class="fw-bold text-dark">Rs. {{booking.totalAmount | number}}</span></td>
                     <td>
-                        <span class="badge rounded-pill px-3 py-2 fw-semibold"
-                            [ngClass]="{
-                              'bg-success-light text-success': booking.status === 'APPROVED',
-                              'bg-warning-light text-warning': booking.status === 'PENDING',
-                              'bg-danger-light text-danger': booking.status === 'CANCELLED' || booking.status === 'CANCELED'
-                            }">
-                            {{booking.status}}
+                        <span class="badge rounded-pill px-3 py-2 fw-semibold" [ngClass]="{
+          'bg-success-light text-success': booking.status === 'APPROVED' || booking.status === 'PAID',
+          'bg-warning-light text-warning': booking.status === 'PENDING',
+          'bg-danger-light text-danger': booking.status === 'CANCELLED' || booking.status === 'CANCELED'
+        }">
+                            {{ booking.status }}
                         </span>
+
+                        @if ((booking.status === 'CANCELLED' || booking.status === 'CANCELED') && booking.rejectReason)
+                        {
+                        <div class="text-danger extra-small fw-bold mt-1" style="max-width: 180px;">
+                            <i class="bi bi-info-circle-fill me-1"></i> Reason: {{ booking.rejectReason }}
+                        </div>
+                        }
                     </td>
                     <td class="text-center">
-                        <div *ngIf="booking.status === 'PENDING' || booking.status === 'pending'" class="d-flex justify-content-center gap-2">
-                            <button class="btn btn-success btn-sm rounded-3 px-3 fw-bold shadow-sm" (click)="updateBookingStatus(booking.id, 'APPROVED')">
-                                Approve
-                            </button>
-                            <button class="btn btn-outline-danger btn-sm rounded-3 px-3 fw-bold shadow-sm" (click)="updateBookingStatus(booking.id, 'CANCELLED')">
-                                Reject
-                            </button>
-                        </div>
-                        <span *ngIf="booking.status !== 'PENDING' && booking.status !== 'pending'" class="text-muted small italic">Decision Made</span>
+                        @if (booking.status === 'PENDING') {
+                        <button class="btn btn-success btn-sm rounded-3 px-3 fw-bold me-2"
+                            (click)="approveBooking(booking.id)">
+                            Approve
+                        </button>
+                        <button class="btn btn-outline-danger btn-sm rounded-3 px-3 fw-bold"
+                            (click)="rejectBooking(booking.id)">
+                            Reject
+                        </button>
+                        }
+
+                        @else if (booking.status === 'APPROVED') {
+                        <span class="text-muted small"><i class="bi bi-clock-history"></i> Awaiting Payment</span>
+                        }
+
+                        @else if (booking.status === 'PAID') {
+                        <button class="btn btn-dark btn-sm rounded-pill px-3 fw-bold shadow-sm"
+                            (click)="returnCar(booking.id)">
+                            <i class="bi bi-car-front me-1"></i> Mark Returned
+                        </button>
+                        }
+
+                        @else if (booking.status === 'COMPLETED') {
+                        <span class="text-success small fw-bold">
+                            <i class="bi bi-check-all"></i> Order Completed
+                        </span>
+                        }
+
+                        @else if (booking.status === 'CANCELLED') {
+                        <span class="text-danger small fw-bold">Rejected</span>
+                        }
                     </td>
                 </tr>
             </tbody>
