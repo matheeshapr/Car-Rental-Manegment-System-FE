@@ -1,40 +1,96 @@
-<div class="d-flex" id="wrapper">
-    <div class="sidebar bg-dark text-white" id="sidebar-wrapper">
-        <div class="sidebar-heading border-bottom border-secondary py-4 px-3">
-            <h4 class="text-success fw-bold"><i class="bi bi-car-front-fill me-2"></i>RentalPro</h4>
-        </div>
-        <div class="list-group list-group-flush">
-            <a routerLink="/admin-dashboard/overview" routerLinkActive="active-link" class="list-group-item list-group-item-action bg-dark text-white py-3 border-0">
-                <i class="bi bi-speedometer2 me-2"></i> Dashboard
-            </a>
-            <a routerLink="/admin-dashboard/manage-cars" routerLinkActive="active-link" class="list-group-item list-group-item-action bg-dark text-white py-3 border-0">
-                <i class="bi bi-car-front me-2"></i> Manage Cars
-            </a>
-            <a routerLink="/admin-dashboard/bookings" routerLinkActive="active-link" class="list-group-item list-group-item-action bg-dark text-white py-3 border-0">
-                <i class="bi bi-calendar-check me-2"></i> Bookings
-            </a>
-            <a routerLink="/admin-dashboard/customers" routerLinkActive="active-link" class="list-group-item list-group-item-action bg-dark text-white py-3 border-0">
-                <i class="bi bi-people me-2"></i> Customers
-            </a>
-        </div>
+<div class="admin-wrapper d-flex">
+
+  <!-- Left Navigation Sidebar -->
+  <aside class="admin-sidebar p-3 d-flex flex-column shadow-lg">
+    
+    <!-- Brand Logo -->
+    <div class="px-3 py-3 mb-4 d-flex align-items-center justify-content-between border-bottom border-secondary border-opacity-25">
+      <a routerLink="/admin-dashboard/overview" class="text-decoration-none fw-bold fs-4 text-white">
+        <span style="color: #ff3b00;">NOVA</span>RIDE
+        <span class="badge bg-secondary bg-opacity-50 text-white-50 ms-1 align-top px-2 py-1" style="font-size: 0.6rem;">ADMIN</span>
+      </a>
     </div>
 
-    <div id="page-content-wrapper" class="flex-grow-1" style="background-color: #f8f9fa;">
-        <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm px-4 py-3">
-            <h5 class="m-0 fw-bold">Overview</h5>
-            <div class="ms-auto d-flex align-items-center">
-                <div class="me-3 text-end">
-                    <div class="fw-bold small">Matheesha</div>
-                    <div class="text-muted extra-small">Super Admin</div>
-                </div>
-                <div class="bg-success text-white rounded-circle d-flex justify-content-center align-items-center shadow-sm"
-                    style="width: 45px; height: 45px;">M</div>
-            </div>
-        </nav>
+    <!-- Navigation Menu -->
+    <ul class="nav flex-column gap-2 mb-auto">
+      <li class="nav-item">
+        <a routerLink="/admin-dashboard/overview" routerLinkActive="active-sidebar-link" class="sidebar-link">
+          <i class="bi bi-grid-1x2-fill fs-5"></i>
+          <span>Dashboard</span>
+        </a>
+      </li>
 
-        <div class="container-fluid p-4">
-            <router-outlet></router-outlet>
-        </div>
-        
+      <li class="nav-item">
+        <a routerLink="/admin-dashboard/manage-cars" routerLinkActive="active-sidebar-link" class="sidebar-link">
+          <i class="bi bi-car-front-fill fs-5"></i>
+          <span>Manage Cars</span>
+        </a>
+      </li>
+
+      <!-- 🎯 🔴 BOOKINGS MENU WITH NOTIFICATION BADGE -->
+      <li class="nav-item">
+        <a routerLink="/admin-dashboard/bookings" routerLinkActive="active-sidebar-link" class="sidebar-link d-flex align-items-center justify-content-between">
+          <div class="d-flex align-items-center gap-2">
+            <i class="bi bi-calendar-check-fill fs-5"></i>
+            <span>Bookings</span>
+          </div>
+
+          <!-- 🔴 Pending Bookings තිබේ නම් පමණක් පෙන්වන Red Notification Badge එක -->
+          <span *ngIf="pendingCount > 0" 
+                class="badge rounded-pill text-white px-2 py-1 shadow-sm"
+                style="background-color: #ff3b00 !important; font-size: 0.7rem; font-weight: 700;">
+            {{ pendingCount }} NEW
+          </span>
+        </a>
+      </li>
+
+      <li class="nav-item">
+        <a routerLink="/admin-dashboard/customers" routerLinkActive="active-sidebar-link" class="sidebar-link">
+          <i class="bi bi-people-fill fs-5"></i>
+          <span>Customers</span>
+        </a>
+      </li>
+    </ul>
+
+    <!-- Bottom Actions -->
+    <div class="pt-3 border-top border-secondary border-opacity-25">
+      <a routerLink="/customer-dashboard" class="sidebar-link text-white-50 hover-white">
+        <i class="bi bi-box-arrow-right fs-5"></i>
+        <span>Customer View</span>
+      </a>
     </div>
+  </aside>
+
+  <!-- Right Main Content Area -->
+  <main class="admin-main-content flex-grow-1">
+    
+    <!-- Top Header Bar -->
+    <div class="admin-header-glass p-3 mb-4 shadow-sm d-flex justify-content-between align-items-center">
+      <div class="d-flex align-items-center gap-2 text-muted small fw-semibold">
+        <i class="bi bi-shield-lock-fill text-danger fs-5" style="color: #ff3b00 !important;"></i>
+        <span>Admin Management Console</span>
+      </div>
+
+      <!-- Admin Profile Pill -->
+      <div class="d-flex align-items-center gap-3">
+        <div class="d-flex align-items-center gap-2 bg-white px-3 py-2 rounded-pill shadow-sm border">
+          <div class="rounded-circle text-white d-flex align-items-center justify-content-center fw-bold" 
+               style="width: 32px; height: 32px; background-color: #ff3b00;">
+            {{ adminName ? adminName.charAt(0).toUpperCase() : 'A' }}
+          </div>
+          <div class="d-none d-sm-block">
+            <div class="fw-bold text-dark lh-1 small">{{ adminName || 'Admin' }}</div>
+            <small class="text-muted extra-small" style="font-size: 0.7rem;">Super Admin</small>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dynamic Child Pages Load Here -->
+    <div class="content-container">
+      <router-outlet></router-outlet>
+    </div>
+
+  </main>
+
 </div>
