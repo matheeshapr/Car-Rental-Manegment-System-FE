@@ -1,0 +1,160 @@
+.bg-success-light {
+  background-color: #d1e7dd;
+  color: #0f5132;
+}
+
+.bg-warning-light {
+  background-color: #fff3cd;
+  color: #664d03;
+}
+
+.bg-danger-light {
+  background-color: #f8d7da;
+  color: #842029;
+}
+
+.extra-small {
+  font-size: 0.75rem;
+}
+
+.form-control:focus {
+  border-color: #ff3b00;
+  box-shadow: 0 0 0 0.25rem rgba(255, 59, 0, 0.15);
+}
+
+.extra-small {
+  font-size: 0.75rem;
+}
+
+.form-control:focus {
+  border-color: #ff3b00;
+  box-shadow: 0 0 0 0.25rem rgba(255, 59, 0, 0.15);
+}
+
+.tab-btn {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  color: #64748b;
+  transition: all 0.25s ease;
+}
+
+.tab-btn:hover {
+  background-color: #f8fafc;
+  color: #0f172a;
+}
+
+/* Active Tab Highlight Styles */
+.active-tab-pending {
+  background-color: #fffbe6 !important;
+  border-color: #ffe58f !important;
+  color: #d48806 !important;
+  box-shadow: 0 4px 12px rgba(250, 173, 20, 0.2);
+}
+
+.active-tab-approved {
+  background-color: #e6f7ff !important;
+  border-color: #91caff !important;
+  color: #0958d9 !important;
+  box-shadow: 0 4px 12px rgba(24, 144, 255, 0.2);
+}
+
+.active-tab-completed {
+  background-color: #f6ffed !important;
+  border-color: #b7eb8f !important;
+  color: #389e0d !important;
+  box-shadow: 0 4px 12px rgba(82, 196, 26, 0.2);
+}
+
+.active-tab-cancelled {
+  background-color: #fff2f0 !important;
+  border-color: #ffccc7 !important;
+  color: #cf1322 !important;
+  box-shadow: 0 4px 12px rgba(255, 77, 79, 0.2);
+}
+
+.extra-small {
+  font-size: 0.75rem;
+}
+
+/* 🌟 Category Tabs Container Bar */
+.category-tabs-container {
+  background: #ffffff;
+  padding: 8px;
+  border-radius: 20px;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+}
+
+/* 🎯 Base Category Button Style */
+.cat-btn {
+  border: 1px solid transparent;
+  background: transparent;
+  padding: 12px 22px;
+  border-radius: 14px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: #64748b;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.cat-btn:hover {
+  background-color: #f8fafc;
+  color: #0f172a;
+  transform: translateY(-2px);
+}
+
+/* 🟡 Active 1: Pending Requests (Warm Yellow Glow) */
+.cat-btn.active-pending {
+  background: linear-gradient(135deg, #fffbe6, #fff3c4) !important;
+  color: #d48806 !important;
+  border-color: #ffe58f !important;
+  box-shadow: 0 6px 18px rgba(250, 173, 20, 0.22) !important;
+}
+
+/* 🔵 Active 2: Approved Bookings (Cyan/Blue Glow) */
+.cat-btn.active-approved {
+  background: linear-gradient(135deg, #e6f7ff, #bae7ff) !important;
+  color: #0958d9 !important;
+  border-color: #91caff !important;
+  box-shadow: 0 6px 18px rgba(24, 144, 255, 0.22) !important;
+}
+
+/* 🟢 Active 3: Completed Orders (Emerald Green Glow) */
+.cat-btn.active-completed {
+  background: linear-gradient(135deg, #f6ffed, #d9f7be) !important;
+  color: #389e0d !important;
+  border-color: #b7eb8f !important;
+  box-shadow: 0 6px 18px rgba(82, 196, 26, 0.22) !important;
+}
+
+/* 🔴 Active 4: Cancelled / Rejected (Rose Red Glow) */
+.cat-btn.active-cancelled {
+  background: linear-gradient(135deg, #fff2f0, #ffccc7) !important;
+  color: #cf1322 !important;
+  border-color: #ffa39e !important;
+  box-shadow: 0 6px 18px rgba(255, 77, 79, 0.22) !important;
+}
+
+/* 🔢 Counter Pill Badges */
+.cat-count {
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.badge-pending { background-color: #faad14; color: #ffffff; }
+.badge-approved { background-color: #1677ff; color: #ffffff; }
+.badge-completed { background-color: #52c41a; color: #ffffff; }
+.badge-cancelled { background-color: #ff4d4f; color: #ffffff; }
+
+.extra-small {
+  font-size: 0.75rem;
+}
